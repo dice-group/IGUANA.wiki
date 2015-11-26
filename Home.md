@@ -3,7 +3,7 @@ Welcome to the IGUANA wiki!
 We'll explain how to ...
 * ... use IGUANA
 * ... write your own...
-  *.. testcases
+  * ... testcases
   * ... log analyzer
   * ... connection
 * ... configure IGUANA
