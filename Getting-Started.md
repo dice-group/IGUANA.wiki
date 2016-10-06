@@ -81,18 +81,19 @@ The suite is: those testcases + the defintion of a warmup phase + the triplestor
 
 #### Databases
 A Set of Database (Triplestore) defintions
-    <databases>
-        <database id="virtuoso" type="impl">
-	    <endpoint uri="http://localhost:8890/sparql" />
-	    <update-endpoint uri="http://localhost:8890/sparql-auth" /> 
-            <user value="dba" />
-	    <pwd value="secret" />
-	</database>
-        ...
-        <database id="dbpedia" type="impl">
-	    <endpoint uri="http://dbpedia.org/sparql" />
-	</database>
-        ...
+
+     <databases>
+         <database id="virtuoso" type="impl">
+	     <endpoint uri="http://localhost:8890/sparql" />
+	     <update-endpoint uri="http://localhost:8890/sparql-auth" /> 
+             <user value="dba" />
+             <pwd value="secret" />
+	 </database>
+         ...
+         <database id="dbpedia" type="impl">
+	     <endpoint uri="http://dbpedia.org/sparql" />
+ 	 </database>
+         ...
     </databases> 
 
 update-endpoint, user and pwd are optional
