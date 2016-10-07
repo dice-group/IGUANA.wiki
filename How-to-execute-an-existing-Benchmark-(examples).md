@@ -1,7 +1,0 @@
-# BSBM
-
-# DBpedia
-
-# LUBM
-
-# Waterloo
