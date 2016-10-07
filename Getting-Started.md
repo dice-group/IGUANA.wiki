@@ -65,6 +65,7 @@ Where as a Suite is also a Set of Objects:
 A Testcase is the defintion of one Benchmark on one triplestore at the time. It defines one Benchmark. 
 this Benchmark will then be tested on each triplestore provided by the suite. 
 One Suite can have several testcases but needs at least one embedded in the testcases object. 
+The Results of the Testcase T in the i th Suite will be located in the folder "results_i/T/"
 
 For example:
 Testcase A is the benchmark which tests query A and B against a triplestore 10 times 
@@ -158,7 +159,7 @@ Parameters will be explaoned below
 
 class name: org.aksw.iguana.testcases.StressTestcase
 
-PROPERTIES
+#### PROPERTIES
 
 | name | value (DOMAIN)  | needs |  incompatible with/preferred over | optional | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -178,10 +179,20 @@ You can specify several latencies. The only restriction is that they need to be 
 
 There needs to be as much worker-strategies as update-users (if update-users is greater than 1) 
 
-SUITE BASED PARAMETERS
+#### SUITE BASED PARAMETERS
 if graph-uri is specified the testcass will upload/remove all changesets into the specified graph
 if sparql-load is true (default=false) instead of generating INSERT Queries the testcase will use LOAD 
 if number-of-triples is positive the testcase will only update files with max the number. If files are to big they get split and each splitted file will be uploaded.
+
+#### RESULTS
+
+The Results will be in the following folder "results_i/org.aksw.iguana.StressTestcase/testcaseID/sparql-Users/update-Users/".
+
+There will be several files. Each file has a describing name f.e. "No_of_Queries_SPARQL Worker4.csv" is the metric No Of Queries successfully executed from the 5th SPARQL Worker. 
+The csv files have an header with the ordered no of queries. 
+the first column will state which triplestore represents the row. 
+
+In the calculated subdirectory will be the same metrics, but the Workers will be summed up (...SPARQL_SUM.csv) or summed up and divided by the no of workers (it represents the average user) (...SPARQL_MEAN.csv)
 
 ### FederatedStressTestcase
 Its a StressTestcase for a federated system.
