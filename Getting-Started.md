@@ -183,12 +183,6 @@ if graph-uri is specified the testcass will upload/remove all changesets into th
 if sparql-load is true (default=false) instead of generating INSERT Queries the testcase will use LOAD 
 if number-of-triples is positive the testcase will only update files with max the number. If files are to big they get split and each splitted file will be uploaded.
 
-
-## Pre- & Post Testcase Hooks
-As stated above testcases can have pre and post hooks provided by a script. 
-The scripts gets three values %DBID% %PERCENT% and %TESTCASEID%. The %DBID% is the id of the defined triplestore which is currently tested, %PERCENT% provides the id (value) of the current tested dataset as well as %TESTCASEID% states the ordered nr (starting by 0) of the testcase. for example: the 4. testcase will be started on the 0.5 dataset on the triplestore with the id virtuoso: %DBID% = virtuoso, %PERCENT% = 0.5, %TESTCASEID% = 3
-This can be used to stop and start the triplestore (this is needed to stop triplestores after they finished the benchmark so it wont run while the next triplestore will be tested) or to re bulk load the data, as updates could not be tested twice without this hooks. 
-
 ### FederatedStressTestcase
 Its a StressTestcase for a federated system.
 
@@ -200,6 +194,13 @@ PROPERTIES
 | name | value (DOMAIN)  | needs | incompatible with/preferred over | optional | Description |
 | --- | --- | --- | --- | --- | --- |
 | workerX | id (ref to defined triplestores | - | - | no | The update workers need to be defined to which system it should update, thus you must define each worker (if you have 3 worker, you must define, worker0, worker1 and worker2) in which system it should upload |
+
+## Pre- & Post Testcase Hooks
+As stated above testcases can have pre and post hooks provided by a script. 
+The scripts gets three values %DBID% %PERCENT% and %TESTCASEID%. The %DBID% is the id of the defined triplestore which is currently tested, %PERCENT% provides the id (value) of the current tested dataset as well as %TESTCASEID% states the ordered nr (starting by 0) of the testcase. for example: the 4. testcase will be started on the 0.5 dataset on the triplestore with the id virtuoso: %DBID% = virtuoso, %PERCENT% = 0.5, %TESTCASEID% = 3
+This can be used to stop and start the triplestore (this is needed to stop triplestores after they finished the benchmark so it wont run while the next triplestore will be tested) or to re bulk load the data, as updates could not be tested twice without this hooks. 
+
+
 
 ## Additional Features
 TODO
