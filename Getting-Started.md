@@ -19,7 +19,7 @@ Go into Local Repo and built with Maven
 
 ### Download build zip (recommend)
 
-Instead of building the code itself you can download a zip file which contains 
+Instead of building the code itself you can download the bundle zip file [here](https://github.com/AKSW/IGUANA/tree/develop/release) which contains 
 
 * all used libraries
 * the IGUANA jar
