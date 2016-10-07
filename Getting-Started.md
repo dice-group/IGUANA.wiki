@@ -159,19 +159,19 @@ Parameters will be explaoned below
 class name: org.aksw.iguana.testcases.StressTestcase
 
 PROPERTIES
-name | value (DOMAIN)  | needs |  incompatible with/preferred over | optional | Description
------------------------------------------------------------
-sparql-user | 0,1,2... |  |  | yes  | number of threads which should simultanously query against the TS
-update-class name: org.aksw.iguana.testcases.StressTestcaseuser | 0,1,2... |  |  | yes  | number of threads which should simultanously update against the TS
-latency-amountX (X=0,1,2...) | positive number | latency-strategy |  | yes | Simulate Network latency (in ms)
-latency-strategyX | FIXED,  VARIABLE  | latency-amountX  |  | yes  | FIXED=only same amount of latency, VARIABLE= latency will be choose from a small intervall based upon the latency-amount 
-queries-path | String |  | sparql-user |  | yes | file with the queries to be tested (can be query patterns)
-update-path | String |  | update-user |  | yes | directory in which changesets (format: 000000.(added/removed).nt) are located
-is-pattern | true, false  | queries-path |  | yes | Due to a small bug, just let it be true no matter what (this does no harm!) 
-timelimit | positive number  |  |  | yes | time in ms the testcase should work
-no-of-query-mixes | postive number |  | timelimit  | yes | instead of time you can choose to run X query mixes in the testcase
-worker-strategyX (X=0,1,2...) | ADDED, REMOVED, NEXT | update-user | not if multiple update-user | A wokerstrategy configures the xth worker to only add, only remove or take the next (not yet updated) changeset |  
-update-strategy  | FIXED, VARIABLE | update-user, timelimit | no-of-query-mixes | yes | Amount of time between two updates;  FIXED=only same amount of time, VARIABLE= latency will be choose from a gaussian intervall based upon the timelimit | 
+| name | value (DOMAIN)  | needs |  incompatible with/preferred over | optional | Description |
+| ---- | --------------- | ----- | --------------------------------- | -------- | ----------- |
+| sparql-user | 0,1,2... |  |  | yes  | number of threads which should simultanously query against the TS |
+| update-class name: org.aksw.iguana.testcases.StressTestcaseuser | 0,1,2... |  |  | yes  | number of threads which should simultanously update against the TS |
+| latency-amountX (X=0,1,2...) | positive number | latency-strategy |  | yes | Simulate Network latency (in ms) |
+| latency-strategyX | FIXED,  VARIABLE  | latency-amountX  |  | yes  | FIXED=only same amount of latency, VARIABLE= latency will be choose from a small intervall based upon the latency-amount  |
+| queries-path | String |  | sparql-user |  | yes | file with the queries to be tested (can be query patterns) |
+| update-path | String |  | update-user |  | yes | directory in which changesets (format: 000000.(added/removed).nt) are located |
+| is-pattern | true, false  | queries-path |  | yes | Due to a small bug, just let it be true no matter what (this does no harm!)  |
+| timelimit | positive number  |  |  | yes | time in ms the testcase should work |
+| no-of-query-mixes | postive number |  | timelimit  | yes | instead of time you can choose to run X query mixes in the testcase |
+| worker-strategyX (X=0,1,2...) | ADDED, REMOVED, NEXT | update-user |  | not if multiple update-user | A wokerstrategy configures the xth worker to only add, only remove or take the next (not yet updated) changeset |  
+| update-strategy  | FIXED, VARIABLE | update-user, timelimit | no-of-query-mixes | yes | Amount of time between two updates;  FIXED=only same amount of time, VARIABLE= latency will be choose from a gaussian intervall based upon the timelimit | 
 
 You can specify several latencies. The only restriction is that they need to be in order. (latency-amount0 latency-amount1 latency-amount3, latency-amount2 is totally okay and will use all 4 latency, while latency-amount0, latency-amount4 only will use latency-amount0)
 
