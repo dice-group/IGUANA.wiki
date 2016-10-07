@@ -174,6 +174,7 @@ class name: org.aksw.iguana.testcases.StressTestcase
 | no-of-query-mixes | postive number |  | timelimit  | yes | instead of time you can choose to run X query mixes in the testcase |
 | worker-strategyX (X=0,1,2...) | ADDED, REMOVED, NEXT | update-user |  | not if multiple update-user | A wokerstrategy configures the xth worker to only add, only remove or take the next (not yet updated) changeset |  
 | update-strategy  | FIXED, VARIABLE | update-user, timelimit | no-of-query-mixes | yes | Amount of time between two updates;  FIXED=only same amount of time, VARIABLE= latency will be choose from a gaussian intervall based upon the timelimit | 
+| linking-strategy  | I, D, ID, DI | update-user |  | yes (default=DI) | Should one update worker first add all cahngesets to add (resp. to remove) and then all remove (resp. add) use I (resp. D). Should it alternate between inserts and removes use ID for first one INSERT, than one DELETION (resp. DI)| 
 
 You can specify several latencies. The only restriction is that they need to be in order. (latency-amount0 latency-amount1 latency-amount3, latency-amount2 is totally okay and will use all 4 latency, while latency-amount0, latency-amount4 only will use latency-amount0)
 
