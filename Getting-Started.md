@@ -159,8 +159,9 @@ Parameters will be explaoned below
 class name: org.aksw.iguana.testcases.StressTestcase
 
 PROPERTIES
+
 | name | value (DOMAIN)  | needs |  incompatible with/preferred over | optional | Description |
-| ---- | --------------- | ----- | --------------------------------- | -------- | ----------- |
+| --- | --- | --- | --- | --- | --- |
 | sparql-user | 0,1,2... |  |  | yes  | number of threads which should simultanously query against the TS |
 | update-class name: org.aksw.iguana.testcases.StressTestcaseuser | 0,1,2... |  |  | yes  | number of threads which should simultanously update against the TS |
 | latency-amountX (X=0,1,2...) | positive number | latency-strategy |  | yes | Simulate Network latency (in ms) |
@@ -195,9 +196,10 @@ class name: org.aksw.iguana.testcases.FederatedStressTestcase
 
 Same Properties as StressTestcase, but it has one more
 PROPERTIES
-name | value (DOMAIN)  | needs |  incompatible with/preferred over | optional | Description
------------------------------------------------------------
-workerX | id (ref to defined triplestores |  |  | no | The update workers need to be defined to which system it should update, thus you must define each worker (if you have 3 worker, you must define, worker0, worker1 and worker2) in which system it should upload
+
+| name | value (DOMAIN)  | needs | incompatible with/preferred over | optional | Description |
+| --- | --- | --- | --- | --- | --- |
+| workerX | id (ref to defined triplestores | - | - | no | The update workers need to be defined to which system it should update, thus you must define each worker (if you have 3 worker, you must define, worker0, worker1 and worker2) in which system it should upload |
 
 ## Additional Features
 TODO
