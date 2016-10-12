@@ -194,6 +194,12 @@ the first column will state which triplestore represents the row.
 
 In the calculated subdirectory will be the same metrics, but the Workers will be summed up (...SPARQL_SUM.csv) or summed up and divided by the no of workers (it represents the average user) (...SPARQL_MEAN.csv)
 
+The Stresstest does have the following Result Metrics: Queries per Second, No of Queries per Time limit, Succeded Queries, Failed QUeries, Total time of queries (for each query the summed up time query x took in the whole test), and Min/Max Time of queries (for each query, the minimum execution as well as the maximum execution time) 
+The time is always in ms. 
+
+If the results are results for each query (Qps, Succeded, Failed, Total Time, Min and Max), the header will be the number of the query. For example will 12 represent the query in the 13th line in the queries file. 
+One row always represents one triplestore (the first cell of the row is the triplestore id) and the value of the cell represents the value of the metric for the given column.  
+
 ### FederatedStressTestcase
 Its a StressTestcase for a federated system.
 
