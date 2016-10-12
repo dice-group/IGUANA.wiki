@@ -12,12 +12,19 @@ All 3 triplestores are easily to install (please visit their sites to install ea
 You can download all necessary data here: http://benchmark.dbpedia.org/ 
 
 We will use the following files: 
-* Queries2012.txt
+* Queries2012.txt (Be aware that we need to edit this file a little bit) 
 * benchmark_10.nt.bz2
 * benchmark_100.nt.bz2
 * benchmark_50.nt.bz2  
 
 Please download each and extract all of them. 
+
+Further on you need to replace each **%%var%%** to **%%v%%**. This is very important!
+
+You should download warmup queries provided here (you could use other queries though, but do not use the Queries2012.txt file)
+* https://figshare.com/articles/Warmup_DBpedia/3205489
+
+Download the file, rename it to **warmup.txt**
 
 # Setup the triplestores
 To setup RAM specific (and such) please visit the developer sites.
@@ -73,11 +80,155 @@ We should now have a directory structure like this:
         blazegraph
 
 # Create the configuration
-TODO
+Lets start with the root xml:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    </iguana>
+
+Now lets add our databases (assuming virtuoso runs on port 8890, fuseki on 3030 and blazegraph on 9999. 
+As the DBPSB Queries are query patterns, we will also add the Dbpedia to connections. 
+The query patterns has variables (%%var%% and so on) these must be filled with data. To avoid empty results as this can lead to faster results we will add real data into them. So we need a reference connection where we can get the data from. This will be the dbpedia online endpoint.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            <database id="fuseki" type="impl">
+	        <endpoint uri="http://localhost:3030/ds/sparql" />
+	    </database>
+	    <database id="blazegraph" type="impl">
+	        <endpoint uri="http://localhost:9999/blazegraph/sparql" />
+	    </database>
+	    <database id="virtuoso" type="impl">
+	        <endpoint uri="http://localhost:8890/sparql" />
+	    </database>
+	    <database id="dbpedia" type="impl">
+		<endpoint uri="http://dbpedia.org/sparql"/>
+	    </database>
+        </databases>
+    </iguana>
+
+Now we will create our benchmark suite. This will configure the benchmark itself. 
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            ...
+        </databases>
+        <suite>
+
+        </suite>
+    </iguana>
+<graph-uri name="http://dbpedia.org" />
+Now we need to decide which of the previously defined triple stores should be tested. Also we need to decide which of the defined triple stores should be the reference triple store. We gave each triple store an ID. we will use them now.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            ...
+        </databases>
+        <suite>
+             <test-db type="choose" reference="dbpedia" >
+                 <db id="virtuoso"/>
+                 <db id="fuseki"/>
+                 <db id="blaezgraph"/>
+             </test-db>
+        </suite>
+    </iguana>
+
+Further on we need to provide the datasets (WARNING: We will use a pre and post testcase hook to put the correct dataset in the triplestore). We will only say which percantage (from 0 to 1.0) the dataset has.
+100% will be 1.0 ,  50% will be 0.5 and 10% will 0.1 . 
+Set generate to false, as we do not need to generate our data. 
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            ...
+        </databases>
+        <suite>
+             <test-db type="choose" reference="dbpedia" >
+                 ...
+             </test-db>
+             <random-function generate="false">
+	         <percent value="1.0"/>
+                 <percent value="0.5"/>
+                 <percent value="0.1"/>
+	     </random-function>
+        </suite>
+    </iguana>
+
+Did you upload the dataset into the named graph: "http://dbpedia.org" ? Then you can add the following parameter.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            ...
+        </databases>
+        <suite>
+             <test-db type="choose" reference="dbpedia" >
+                 ...
+             </test-db>
+             <random-function generate="false">
+	         ...
+	     </random-function>
+             <graph-uri name="http://dbpedia.org" />
+        </suite>
+    </iguana>
+
+We want to provide a warmup with the previously downloaded warmup queries. The warmup should be 20 minutes.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            ...
+        </databases>
+        <suite>
+             <test-db type="choose" reference="dbpedia" >
+                 ...
+             </test-db>
+             <random-function generate="false">
+	         ...
+	     </random-function>
+             <graph-uri name="http://dbpedia.org" />
+             <warmup time="20" file-name="warmup.txt" />
+        </suite>
+    </iguana>
+
+Now we need to add our testcase. The original DBpedia SPARQL Benchmark had one SPARQL user, zero update user and took one hour. Further on we will create two scripts pre.sh and post.sh while as pre.sh will take the following arguments: 
+the triple store ID and the dataset size.
+
+The time will be measured in ms, so we need for one hour 3600000ms. 
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            ...
+        </databases>
+        <suite>
+             <test-db type="choose" reference="dbpedia" >
+                 ...
+             </test-db>
+             <random-function generate="false">
+	         ...
+	     </random-function>
+             <graph-uri name="http://dbpedia.org" />
+             <warmup time="20" file-name="warmup.txt" />
+             <testcases testcase-pre="./pre.sh %DBID% %PERCENT%" testcase-post="./post.sh">
+                 <testcase class="org.aksw.iguana.testcases.StressTestcase">
+                     <property name="sparql-user" value="1" />
+                     <property name="update-user" value="0" />
+                     <property name="queries-path" value="Queries2012.txt" />
+                     <property name="is-pattern" value="true" />
+                     <property name="timelimit" value="3600000" />
+                 </testcase>
+            </testcases>
+        </suite>
+    </iguana>
 
 ## Create a pre and post testcase hook
 We will do a little bit of scripting here, to stop each triplestore and start  the triplestore which is on the line to test, as well as feed the triplestore with the correct dataset backup. 
-This will not be explained, but provided. Still you may need to change the paths to the triplestores to execute the scripts. 
+This will not be explained, but provided. Still you may need to change the paths to the triplestores to execute the scripts. Pleas do not forget to chmod +x booth scripts.
 
 ### pre.sh
     ./post.sh 
@@ -127,6 +278,50 @@ This will not be explained, but provided. Still you may need to change the paths
     ps -ef | grep "virtuoso-t" | grep -v grep | awk '{print $2}' | xargs kill -9
     ps -ef | grep "fuseki" | grep -v grep | awk '{print $2}' | xargs kill -9
     ps -ef | grep "blazegraph" | grep -v grep | awk '{print $2}' | xargs kill -9
+
+### The whole config
+
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <iguana xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <databases>
+            <database id="fuseki" type="impl">
+	        <endpoint uri="http://localhost:3030/ds/sparql" />
+	    </database>
+	    <database id="blazegraph" type="impl">
+	        <endpoint uri="http://localhost:9999/blazegraph/sparql" />
+	    </database>
+	    <database id="virtuoso" type="impl">
+	        <endpoint uri="http://localhost:8890/sparql" />
+	    </database>
+	    <database id="dbpedia" type="impl">
+		<endpoint uri="http://dbpedia.org/sparql"/>
+	    </database>
+        </databases>
+        <suite>
+             <test-db type="choose" reference="dbpedia" >
+                 <db id="virtuoso"/>
+                 <db id="fuseki"/>
+                 <db id="blaezgraph"/>
+             </test-db>
+             <random-function generate="false">
+	         <percent value="1.0"/>
+                 <percent value="0.5"/>
+                 <percent value="0.1"/>
+	     </random-function>
+             <graph-uri name="http://dbpedia.org" />
+             <warmup time="20" file-name="warmup.txt" />
+             <testcases testcase-pre="./pre.sh %DBID% %PERCENT%" testcase-post="./post.sh">
+                 <testcase class="org.aksw.iguana.testcases.StressTestcase">
+                     <property name="sparql-user" value="1" />
+                     <property name="update-user" value="0" />
+                     <property name="queries-path" value="Queries2012.txt" />
+                     <property name="is-pattern" value="true" />
+                     <property name="timelimit" value="3600000" />
+                 </testcase>
+            </testcases>
+        </suite>
+    </iguana>
 
 # Run Iguana
 Simply run now: 
