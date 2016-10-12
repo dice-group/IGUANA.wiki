@@ -52,6 +52,7 @@ Simply copy the blazegraph.jnl file to the desired location.
 
 
 We should now have a directory structure like this:
+
     backup_10 
         fuseki
             DS
