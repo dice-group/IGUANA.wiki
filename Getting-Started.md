@@ -104,7 +104,6 @@ update-endpoint, user and pwd are optional
 #### Suites 
      <suite>
          <graph-uri name="http://dbpedia.org" />
-         <number-of-triples value="9"/> 
          <sparql-load value="true"/>
          <warmup time="10" file-name="warmup.txt" update-path="changesets/"  />
          <random-function class="org.aksw.iguana.DataGenerator" generate="false">
@@ -122,7 +121,7 @@ update-endpoint, user and pwd are optional
          </testcases>
      <suite>
 
-number-of-triples, sparql-load and graph-uri are both suite based variables which are optional and can be used by the testcases.
+sparql-load and graph-uri are both suite based variables which are optional and can be used by the testcases.
 
 warmup defines an optional warmup phase before every testcase. you can specify the time (in minutes), the file with queries as well as a directory with changesets in it. file-name as well as update-path are optional attributes
 
@@ -175,6 +174,7 @@ class name: org.aksw.iguana.testcases.StressTestcase
 | worker-strategyX (X=0,1,2...) | ADDED, REMOVED, NEXT | update-user |  | not if multiple update-user | A wokerstrategy configures the xth worker to only add, only remove or take the next (not yet updated) changeset |  
 | update-strategy  | FIXED, VARIABLE | update-user, timelimit | no-of-query-mixes | yes | Amount of time between two updates;  FIXED=only same amount of time, VARIABLE= latency will be choose from a gaussian intervall based upon the timelimit | 
 | linking-strategy  | I, D, ID, DI | update-user |  | yes (default=DI) | Should one update worker first add all cahngesets to add (resp. to remove) and then all remove (resp. add) use I (resp. D). Should it alternate between inserts and removes use ID for first one INSERT, than one DELETION (resp. DI)| 
+| number-of-triples | positive number |  | |  yes | testcase will only update files with max the number. If files are to big they get split and each splitted file will be uploaded |
 
 You can specify several latencies. The only restriction is that they need to be in order. (latency-amount0 latency-amount1 latency-amount3, latency-amount2 is totally okay and will use all 4 latency, while latency-amount0, latency-amount4 only will use latency-amount0)
 
@@ -183,7 +183,6 @@ There needs to be as much worker-strategies as update-users (if update-users is 
 #### SUITE BASED PARAMETERS
 if graph-uri is specified the testcass will upload/remove all changesets into the specified graph
 if sparql-load is true (default=false) instead of generating INSERT Queries the testcase will use LOAD 
-if number-of-triples is positive the testcase will only update files with max the number. If files are to big they get split and each splitted file will be uploaded.
 
 #### RESULTS
 
