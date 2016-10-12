@@ -323,6 +323,8 @@ This will not be explained, but provided. Still you may need to change the paths
         </suite>
     </iguana>
 
+Save this as config.xml 
+
 # Run Iguana
 Simply run now: 
 
