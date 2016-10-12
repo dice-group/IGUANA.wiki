@@ -78,7 +78,54 @@ TODO
 We will do a little bit of scripting here, to stop each triplestore and start  the triplestore which is on the line to test, as well as feed the triplestore with the correct dataset backup. 
 This will not be explained, but provided. Still you may need to change the paths to the triplestores to execute the scripts. 
 
-TODO
+### pre.sh
+    ./post.sh 
+    if [ "$1" = "virtuoso" ]
+    then
+        if [ "$2" = "1.0" ]
+        then
+            cp -r ./backup_100/virtuoso/db/* ./virtuoso/db/
+        elif [ "$2" = "0.5" ]
+        then
+            cp -r ./backup_50/virtuoso/db/* ./virtuoso/db/
+        elif [ "$2" = "0.1" ]
+        then
+            cp -r ./backup_10/virtuoso/db/* ./virtuoso/db/
+        fi
+        ./virtuoso/bin/virtuoso-t +configfile ~./virtuoso/virtuoso.ini
+    elif [ "$1" = "fuseki" ]
+    then
+        if [ "$2" = "1.0" ]
+        then
+            cp -r ./backup_100/fuseki/DS/* ./fuseki/DS/
+        elif [ "$2" = "0.5" ]
+        then
+            cp -r ./backup_50/fuseki/DS/* ./fuseki/DS/
+        elif [ "$2" = "0.1" ]
+        then
+            cp -r ./backup_10/fuseki/DS/* ./fuseki/DS/
+        fi
+        cd ./fuseki/
+        ./fuseki-server --update --loc=DS /ds > fuseki.out 2>&1 &
+        cd ..
+    elif [ "$1" = "blazegraph" ]
+    then
+        if [ "$2" = "1.0" ]
+        then
+            cp ./backup_100/blazegraph/blazegraph.jnl ./blazegraph/
+        elif [ "$2" = "0.5" ]
+        then
+            cp ./backup_50/blazegraph/blazegraph.jnl ./blazegraph/
+        elif [ "$2" = "0.1" ]
+        then
+            cp ./backup_10/blazegraph/blazegraph.jnl ./blazegraph/
+        fi
+        java -server -jar -Xmx16g ./blazegraph/blazegraph.jar >  blazegraph.out 2>&1 &
+
+### post.sh 
+    ps -ef | grep "virtuoso-t" | grep -v grep | awk '{print $2}' | xargs kill -9
+    ps -ef | grep "fuseki" | grep -v grep | awk '{print $2}' | xargs kill -9
+    ps -ef | grep "blazegraph" | grep -v grep | awk '{print $2}' | xargs kill -9
 
 # Run Iguana
 Simply run now: 
