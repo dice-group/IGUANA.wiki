@@ -130,4 +130,5 @@ This will not be explained, but provided. Still you may need to change the paths
 
 # Run Iguana
 Simply run now: 
+
     java -cp "lib/*" org.aksw.iguana.benchmark.Main config.xml 
