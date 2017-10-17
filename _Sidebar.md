@@ -7,6 +7,8 @@
 ***
 **Documentation**
 
+[Architecture](https://github.com/AKSW/IGUANA/wiki/arch)
+
 [Configuration](https://github.com/AKSW/IGUANA/wiki/config)
 
 [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html)
