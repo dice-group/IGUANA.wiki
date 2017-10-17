@@ -8,7 +8,7 @@ For the Iguana v1 wiki please check the Pages [Getting Started]() for Installati
 For the new Iguana v2 check the Sidebar. 
 
 * If you want to know how to install Iguana please have a look at [Installation]()
-* [How To Start] will tell you the different options on how to start the Iguana modules
+* [How To Start]() will tell you the different options on how to start the Iguana modules
 * Check into the [Architecture](arch) to get a better understanding on how Iguana works
 * [Configuration]() will tell you the different conifguration options
 * [JavaDoc]() will send you directly to the JavaDoc
