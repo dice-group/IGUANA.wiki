@@ -1,4 +1,4 @@
-
+#### Version 2
 **Getting Started**
 
 [Installation](https://github.com/AKSW/IGUANA/wiki/installation)
