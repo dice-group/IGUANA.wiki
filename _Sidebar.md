@@ -12,6 +12,8 @@
 [Configuration](https://github.com/AKSW/IGUANA/wiki/config)
 
 [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html)
+
+[Web Frontend](https://github.com/AKSW/IGUANA/wiki/web)
 ***
 **Tutorials**
 
