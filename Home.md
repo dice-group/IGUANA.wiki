@@ -12,6 +12,7 @@ For the new Iguana v2 check the Sidebar.
 * Check into the [Architecture](arch) to get a better understanding on how Iguana works
 * [Configuration]() will tell you the different conifguration options
 * [JavaDoc]() will send you directly to the JavaDoc
+* [Web Frontend](Web) will show you how to use the webfrontend.
 
 For Tutorials you can visit
 
