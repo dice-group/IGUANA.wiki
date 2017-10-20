@@ -152,9 +152,9 @@ This means the scripts will be execute right before (resp. after) the task execu
 You can use this to change the dataset, or start and stop the triple store. 
 
 Iguana will add the following as parameters (in the following order)
-* datasetID
-* conID
-* taskID
+* dataset ID
+* connection ID
+* task ID
 
 Define it by adding the following lines
 ```properties
