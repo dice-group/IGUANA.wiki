@@ -8,9 +8,9 @@ For the Iguana v1 wiki please check the Pages [Getting Started]() for Installati
 For the new Iguana v2 check the Sidebar. 
 
 * If you want to know how to install and start Iguana please have a look at [Installation](Installation)
-* Check into the [Architecture](arch) to get a better understanding on how Iguana works
+* Check into the [Architecture](architecture) to get a better understanding on how Iguana works
 * [Configuration]() will tell you the different conifguration options
-* [JavaDoc]() will send you directly to the JavaDoc
+* [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html) will send you directly to the JavaDoc
 * [Web Frontend](Web) will show you how to use the webfrontend.
 
 For Tutorials you can visit
