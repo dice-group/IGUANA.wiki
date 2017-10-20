@@ -5,6 +5,16 @@ To install Iguana you have the following options:
 
 > Warning! we assume your are running your rabbitmq server on localhost, but its straight forward to change it as you will see.
 
+#### Prerequisites
+
+If you want to use docker, pleas install Docker and Docker Compose. 
+
+Otherwise you need maven and Java 1.8.
+
+No matter what you want to do, you still need a rabbitmq server running. 
+Please install RabbitMQ and start a server. (This is not necessary if you start all modules at once using docker, see below)
+
+
 ### Using Docker (currently only web and result processing module)
 To use the webcontroller/resultprocessor moudle with docker you can either clone the repository 
 
@@ -16,7 +26,7 @@ To use the webcontroller/resultprocessor moudle with docker you can either clone
 
 `docker pull iguana/webcontroller:latest`
 
-`docker run --net-host -e RABBIT_HOST=localhost` iguana/webcontroller`
+`docker run --net-host -e RABBIT_HOST=localhost iguana/webcontroller`
 
 * Using the start script 
 
@@ -42,7 +52,7 @@ or if you want to use the live option
 
 then run
 
-`docker run --net-host -e RABBIT_HOST=localhost` iguana/resultprocessor`
+`docker run --net-host -e RABBIT_HOST=localhost iguana/resultprocessor`
 
 * Using the start script 
 
@@ -61,7 +71,7 @@ or using the live option
 `./start.sh -rpl localhost`
 
 
-* manually (you have to change the rabbitMQ host in the src/main/resources/iguana.properties)
+* manually (you have to change the rabbitMQ host in the 'src/main/resources/iguana.properties')
 
 `mvn clean package`
 
@@ -74,7 +84,7 @@ To start the core please use one of the following options:
 `./start.sh -cc localhost`
 
 
-* manually (you have to change the rabbitMQ host in the src/main/resources/iguana.properties)
+* manually (you have to change the rabbitMQ host in the 'src/main/resources/iguana.properties')
 
 `mvn clean package`
 
@@ -84,7 +94,7 @@ To start the core please use one of the following options:
 
 use the script as follows:
 
-Using the Web and Resultprocessor with Docker (the rabbitmq host will then be called rabbit, you have to change this in the core: iguana.corecontroller/src/main/resources/iguana.properties
+Using the Web and Resultprocessor with Docker (the rabbitmq host will then be called rabbit, you have to change this in the core: 'iguana.corecontroller/src/main/resources/iguana.properties')
 
 `./script -D -c`
 
