@@ -18,18 +18,18 @@ Further on they will save all the Meta Data the actual Task provides.
 ### Metrics
 The implemented Metrics are
 
-* QMPH:  Query Mixes Per Hour (Will calculate the Query Mixes per Hour for one Object (e.g. One SPARQL Worker))
-* QPS:   Queries Per Seconds (Will calculate the Queries per Second, successess and failed queries for one Object (e.g. One SPARQL Worker))
-* EQE:   Each Query Execution (Will add every query execution to the storage)
-* NoQPH: Number of Queries per Hour (Will calculate the number of queries which could be executed in total)
+* **QMPH:**  Query Mixes Per Hour (Will calculate the Query Mixes per Hour for one Object (e.g. One SPARQL Worker))
+* **QPS:**   Queries Per Seconds (Will calculate the Queries per Second, successess and failed queries for one Object (e.g. One SPARQL Worker))
+* **EQE:**   Each Query Execution (Will add every query execution to the storage)
+* **NoQPH:** Number of Queries per Hour (Will calculate the number of queries which could be executed in total)
 
 If you want to add your own Metric (KPI) solution pleas check the how to extend Metrics page
 
 ### Storages
 The implemented Storages are
 
-* TriplestoreStorage: Will add all results and meta data into a provided triple store
-* NTFileStorage: Will add all results and meta data into an NTriples file (semantically same as triplestore storage)
-* FileStorage: Will save all results as a Folder/File Structure as CSV Files. 
+* **TriplestoreStorage:** Will add all results and meta data into a provided triple store
+* **NTFileStorage:** Will add all results and meta data into an NTriples file (semantically same as triplestore storage)
+* **FileStorage:** Will save all results as a Folder/File Structure as CSV Files. 
 
 If you want to add your own Storage solution pleas check the how to extend Storages page
