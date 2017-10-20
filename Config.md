@@ -145,3 +145,21 @@ arg3=arg3.1, arg3.2
 ```
 
 Check the tasks for specific configuration.
+
+Further on you can define Pre and Post Script Hooks. 
+This means the scripts will be execute right before (resp. after) the task executes. 
+
+You can use this to change the dataset, or start and stop the triple store. 
+
+Iguana will add the following as parameters (in the following order)
+* datasetID
+* conID
+* taskID
+
+Define it by adding the following lines
+```properties
+# Pre Hook
+script.hook.pre=preScript.sh
+# Post Hook
+script.hook.post=postScript.sh
+```
