@@ -29,23 +29,25 @@ If you want to add your own Metric (KPI) solution pleas check the how to extend 
 _What will be saved_
 
 _Triple Based Storage_
-
+[![qmph.png](https://s20.postimg.org/48l7ztjv1/qmph.png)](https://postimg.org/image/ofyns4hc9/)
 
 #### QPS
 _What will be saved_
 
 _Triple Based Storage_
+[![qps.png](https://s20.postimg.org/yq12re231/qps.png)](https://postimg.org/image/irsd197ux/)
 
 #### EQE
 _What will be saved_
 
 _Triple Based Storage_
+[![eqe.png](https://s20.postimg.org/w8pbk42r1/eqe.png)](https://postimg.org/image/rzklhxzhl/)
 
 #### NoQPH
 _What will be saved_
 
 _Triple Based Storage_
-
+[![noqph.png](https://s20.postimg.org/mbear17zx/noqph.png)](https://postimg.org/image/ju2jjro3d/)
 
 ### Storages
 The implemented Storages are
@@ -58,14 +60,19 @@ If you want to add your own Storage solution pleas check the how to extend Stora
 
 #### File Storage
 _Overview of Structure_
+[![folder.png](https://s20.postimg.org/lymwkui0d/folder.png)](https://postimg.org/image/ofyns41wp/)
 
 _CSV File Structure_
+[![file.png](https://s20.postimg.org/scbzo4ph9/file.png)](https://postimg.org/image/tem66o8ah/)
 
 _Meta Data Input_
 
 _Data Input_
 
 #### Triple Based Storage
+_Overview of Structure_
+[![image.png](https://s20.postimg.org/t1us0hal9/image.png)](https://postimg.org/image/evf158zq1/)
+
 _Meta Data Input_
 
 _Data Input_
