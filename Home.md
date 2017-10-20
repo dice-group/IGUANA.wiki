@@ -2,7 +2,7 @@
 
 Iguana is currently under hard construction and the wiki will be completely overhauled. 
 
-For the Iguana v1 wiki please check the Pages [Getting Started]() for Installation and configuration documentation and [Tutorial]() for how to execute a benchmark.
+For the Iguana v1 wiki please check the Pages [Getting Started](Getting-Started) for Installation and configuration documentation and [Tutorial](Tutorial) for how to execute a benchmark.
 
 
 For the new Iguana v2 check the Sidebar. 
