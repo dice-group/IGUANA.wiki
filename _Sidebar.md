@@ -9,6 +9,7 @@
 [Architecture](https://github.com/AKSW/IGUANA/wiki/architecture)
 
 [Configuration](https://github.com/AKSW/IGUANA/wiki/config)
+
 ***Tasks***
 * [Stresstest](stresstest)
 
