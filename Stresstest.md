@@ -30,7 +30,7 @@ The following arguments can be added
 | warmupTime | `stresstestArg.warmupTime=60000` | Long | The warmup time before the task will be executed in ms | - |
 | warmupQueries | `stresstestArg.warmupQueries=warmupQueries.txt` | filename | The queries for the warmup (one query per line) | - |
 | warmupUpdates | `stresstestArg.warmupUpdates=warmupUpdates.txt` | file/pathname | The updates for the warmup (either a path with updates/file or updates/line as file | - |
-| queryHandler | `stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternBasedQueryHandler` |  | see QueryHandler | - |
+| queryHandler | `stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternBasedQueryHandler` | String Array | see QueryHandler | - |
 | workers | `stresstestArg.workers=workerConfig1, workerConfig2` | String Array of Worker Configuratios to use (one string is a variable to another String array) | The Worker Configuratiosn which should be used (see SPARQLWorker and UPDATEWorker Configuration) | - |
 
 ##### QueryHandler
@@ -44,15 +44,65 @@ both do not have any constructor arguments
 
 ##### SPARQLWorker Configuration
 
-| Parameter | Example | Value | Description | Prohibitive Parameters |
-| --- | --- | --- | --- | --- |
-|  |  |  |  | - |
+The SPARQL Worker needs the following order as construction arguments. 
+
+1. No Of Workers
+2. "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.SPARQLWorker"
+3. time out in ms
+4. the file name containing queries
+5. Fixed Simulated Latency: Will simulate a fixed network latency before each query
+6. Gaussian Simulated latency: Will simulate a network latency before each query
+
+Example:
+
+```properties
+sparqlConfig1=16, "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.SPARQLWorker", 180000, queries.txt, 1000, 500
+```
+
+This will create 16 SPARQL Worker with a 180s timeout. 
+The worker uses the queries stated in the queries.txt file. 
+Before each query a latency will be wait. 
+The latency will be calculated as follows: 1000ms + Random.gaussian(500)
 
 ##### UPDATEWorker Configuration
 
-| Parameter | Example | Value | Description | Prohibitive Parameters |
-| --- | --- | --- | --- | --- |
-|  |  |  |  | - |
+The UPDATE Worker needs the following order as construction arguments. 
+
+1. No Of Workers
+2. "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.SPARQLWorker"
+3. time out in ms
+4. the file name containing queries
+5. Fixed Simulated Latency: Will simulate a fixed network latency before each query
+6. Gaussian Simulated latency: Will simulate a network latency before each query
+7. Timer Strategy: see below
+8. Update Strategy: see below
+
+Timer Strategy: The possible strategies
+NONE: updates will be executed immediately after another
+FIXED: a fixed value in ms will be waited before the next update query (needs timeLimit)
+DISTRIBUTED: the updates will be equally distributed over the time limit of the task (needs timeLimit)
+
+
+Update Stratagy:  The possible update strategies which can be used to sort the Iguana update files 
+ * NONE: no sortation
+ * ALL_ADDING_FIRST: all files which should be added will be executed before the files which removes. The added (resp. removed) files will be ordered according their numbers.
+ * ALL_REMOVING_FIRST: same as ALL_ADDING_FIRST but first all removing files.
+ * ADD_REMOVE: will be sorted by the numbers first, and the add file before the remove file. f.e. 1.added.sparql before 1.removed.sparql but latter one before 2.added.sparql
+ * REMOVE_ADD: same as ADD_REMOVE but the remove file before the add file
+
+
+Example:
+
+```properties
+updateConfig1=1, "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.UPDATEWorker", 180000, updates/, 1000, 500, NONE, NONE
+```
+
+This will create 1 UPDATE Worker with a 180s timeout. 
+The worker uses the files as updates stated in the updates folder. 
+Before each update a latency will be wait. 
+The latency will be calculated as follows: 1000ms + Random.gaussian(500)
+
+Further on no Timer Strategy and no UPDATE Strategy will be used 
 
 #### Example 
 ```properties
