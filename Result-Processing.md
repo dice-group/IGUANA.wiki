@@ -25,6 +25,28 @@ The implemented Metrics are
 
 If you want to add your own Metric (KPI) solution pleas check the how to extend Metrics page
 
+#### QMPH
+**What will be saved**
+
+**Triple Based Storage**
+
+
+#### QPS
+**What will be saved**
+
+**Triple Based Storage**
+
+#### EQE
+**What will be saved**
+
+**Triple Based Storage**
+
+#### NoQPH
+**What will be saved**
+
+**Triple Based Storage**
+
+
 ### Storages
 The implemented Storages are
 
@@ -32,4 +54,17 @@ The implemented Storages are
 * **NTFileStorage:** Will add all results and meta data into an NTriples file (semantically same as triplestore storage)
 * **FileStorage:** Will save all results as a Folder/File Structure as CSV Files. 
 
-If you want to add your own Storage solution pleas check the how to extend Storages page
+If you want to add your own Storage solution pleas check the how to extend Storages page.
+
+#### File Storage
+**Overview of Structure**
+
+**CSV File Structure**
+
+**Meta Data**
+
+
+#### Triple Based Storage
+**Meta Data**
+
+****
