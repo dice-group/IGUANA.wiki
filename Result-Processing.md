@@ -26,25 +26,25 @@ The implemented Metrics are
 If you want to add your own Metric (KPI) solution pleas check the how to extend Metrics page
 
 #### QMPH
-**What will be saved**
+_What will be saved_
 
-**Triple Based Storage**
+_Triple Based Storage_
 
 
 #### QPS
-**What will be saved**
+_What will be saved_
 
-**Triple Based Storage**
+_Triple Based Storage_
 
 #### EQE
-**What will be saved**
+_What will be saved_
 
-**Triple Based Storage**
+_Triple Based Storage_
 
 #### NoQPH
-**What will be saved**
+_What will be saved_
 
-**Triple Based Storage**
+_Triple Based Storage_
 
 
 ### Storages
@@ -57,14 +57,15 @@ The implemented Storages are
 If you want to add your own Storage solution pleas check the how to extend Storages page.
 
 #### File Storage
-**Overview of Structure**
+_Overview of Structure_
 
-**CSV File Structure**
+_CSV File Structure_
 
-**Meta Data**
+_Meta Data Input_
 
+_Data Input_
 
 #### Triple Based Storage
-**Meta Data**
+_Meta Data Input_
 
-****
+_Data Input_
