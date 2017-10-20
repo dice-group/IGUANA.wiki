@@ -9,7 +9,7 @@ For the new Iguana v2 check the Sidebar.
 
 * If you want to know how to install and start Iguana please have a look at [Installation](Installation)
 * Check into the [Architecture](architecture) to get a better understanding on how Iguana works
-* [Configuration]() will tell you the different conifguration options
+* [Configuration](config) will tell you the different conifguration options
 * [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html) will send you directly to the JavaDoc
 
 For the modules
