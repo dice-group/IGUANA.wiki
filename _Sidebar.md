@@ -3,7 +3,6 @@
 
 [Installation](https://github.com/AKSW/IGUANA/wiki/installation)
 
-[How To Start](https://github.com/AKSW/IGUANA/wiki/start)
 ***
 **Documentation**
 
