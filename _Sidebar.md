@@ -12,7 +12,10 @@
 
 [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html)
 
-[Web Frontend](https://github.com/AKSW/IGUANA/wiki/web)
+***Modules***
+* [Core](https://github.com/AKSW/IGUANA/wiki/core)
+* [Result Processing](https://github.com/AKSW/IGUANA/wiki/result_processing)
+* [Web Frontend](https://github.com/AKSW/IGUANA/wiki/web)
 ***
 **Tutorials**
 
