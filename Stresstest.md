@@ -25,11 +25,11 @@ The following arguments can be added
 
 | Parameter | Example | Value | Description | Prohibitive Parameters |
 | --- | --- | --- | --- | --- |
-| timeLimit | stresstestArg.timeLimit=360000 | Long | The time limit the stresstest took in ms | noOfQueryMixes |
-| noOfQueryMixes | stresstestArg.noOfQueryMixes=1000 | Long | The no of quer mixes the stresstest should be end after | timeLimit |
-| warmupTime | stresstestArg.warmupTime=60000 | Long | The warmup time before the task will be executed in ms | - |
-| warmupQueries | stresstestArg.warmupQueries=warmupQueries.txt | filename | The queries for the warmup (one query per line) | - |
-| warmupUpdates | stresstestArg.warmupUpdates=warmupUpdates.txt | file/pathname | The updates for the warmup (either a path with updates/file or updates/line as file | - |
+| timeLimit | `stresstestArg.timeLimit=360000` | Long | The time limit the stresstest took in ms | noOfQueryMixes |
+| noOfQueryMixes | `stresstestArg.noOfQueryMixes=1000` | Long | The no of quer mixes the stresstest should be end after | timeLimit |
+| warmupTime | `stresstestArg.warmupTime=60000` | Long | The warmup time before the task will be executed in ms | - |
+| warmupQueries | `stresstestArg.warmupQueries=warmupQueries.txt` | filename | The queries for the warmup (one query per line) | - |
+| warmupUpdates | `stresstestArg.warmupUpdates=warmupUpdates.txt` | file/pathname | The updates for the warmup (either a path with updates/file or updates/line as file | - |
 | queryHandler | `stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternBasedQueryHandler` |  | see QueryHandler | - |
 | workers | `stresstestArg.workers=workerConfig1, workerConfig2` | String Array of Worker Configuratios to use (one string is a variable to another String array) | The Worker Configuratiosn which should be used (see SPARQLWorker and UPDATEWorker Configuration) | - |
 
