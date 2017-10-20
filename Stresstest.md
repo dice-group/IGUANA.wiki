@@ -118,9 +118,9 @@ stresstestArg.warmupQueries=warmupQueries.txt
 stresstestArg.warmupUpdates=warmupUpdates.txt
 
 stresstestArg.workers=sparqlConfig1, sparqlConfig2, updateConfig1
-sparqlConfig1=
-sparqlConfig2=
-updateConfig1=
+sparqlConfig1=10, "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.SPARQLWorker", 180000, queries.txt, 1000, 500
+sparqlConfig2=6, "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.SPARQLWorker", 180000, queries2.txt, 0, 0
+updateConfig1=1, "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.UPDATEWorker", 180000, updates/, 1000, 500, NONE, NONE
 
 stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.InstanceBasedQueryHandler
 # or if your Query handler has Constructor Arguments
