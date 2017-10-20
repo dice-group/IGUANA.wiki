@@ -6,7 +6,7 @@
 ***
 **Documentation**
 
-[Architecture](https://github.com/AKSW/IGUANA/wiki/arch)
+[Architecture](https://github.com/AKSW/IGUANA/wiki/architecture)
 
 [Configuration](https://github.com/AKSW/IGUANA/wiki/config)
 
