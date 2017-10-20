@@ -2,9 +2,7 @@ Iguana is seperated into three main modules.
 * The Core Module
 * The Result processing Module
 * and the Web Frontend
-
-[Architecture Overview](https://postimg.org/image/16qr7cyoyz/)
-
+[![Architecture Overview](https://s1.postimg.org/5f5yh6oxrj/overview_version2.png)](https://postimg.org/image/16qr7cyoyz/)
 Iguana works with RabbitMQ as a messanger between the modules. 
 
 The Core controller will execute the data generation and executes the tasks, whereas the Result processor receives every executed query for every task and will save the results according to the metrics (KPIs) provided. 
