@@ -110,6 +110,12 @@ connection1.service=http://localhost:9999/blazegraph/sparql
 # The update Endpoint of the triple store (this is optional, if not provided Iguana will use the service address)
 connection1.update.service=http://localhost:9999/blazegraph/sparql
 ```
+
+optional you can add a user and a password for the connection, which will be used for updates
+```properties
+connection1.user=UserName
+connection1.password=secret
+```
 Do this for all your connections.
 
 Next you will add your datasets. 
