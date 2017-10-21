@@ -9,8 +9,6 @@
 [Architecture](architecture)
 
 [Configuration](config)
-
-***Tasks***
 * [Stresstest](stresstest)
 
 [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html)
