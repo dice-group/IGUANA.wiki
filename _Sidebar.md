@@ -1,14 +1,14 @@
 #### Version 2
 **Getting Started**
 
-[Installation](https://github.com/AKSW/IGUANA/wiki/installation)
+[Installation](installation)
 
 ***
 **Documentation**
 
-[Architecture](https://github.com/AKSW/IGUANA/wiki/architecture)
+[Architecture](architecture)
 
-[Configuration](https://github.com/AKSW/IGUANA/wiki/config)
+[Configuration](config)
 
 ***Tasks***
 * [Stresstest](stresstest)
@@ -16,9 +16,9 @@
 [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html)
 
 ***Modules***
-* [Core](https://github.com/AKSW/IGUANA/wiki/core)
-* [Result Processing](https://github.com/AKSW/IGUANA/wiki/Result-Processing)
-* [Web Frontend](https://github.com/AKSW/IGUANA/wiki/web)
+* [Core](core)
+* [Result Processing](Result-Processing)
+* [Web Frontend](web)
 ***
 **Tutorials**
 
@@ -28,14 +28,14 @@
 ***
 **How To Extend**
 
-[Tasks](https://github.com/AKSW/IGUANA/wiki/extendTasks)
+[Tasks](Extend-Tasks)
 
-[Data Generator](https://github.com/AKSW/IGUANA/wiki/extendDataGenerator)
+[Data Generator](Extend-DataGenerator)
 
-[Query Handler](https://github.com/AKSW/IGUANA/wiki/extendQueryHandler)
+[Query Handler](Extend-QueryHandler)
 
-[Metrics (KPIs)](https://github.com/AKSW/IGUANA/wiki/extendKpi)
+[Metrics (KPIs)](Extend-Metrics)
 
-[Storages](https://github.com/AKSW/IGUANA/wiki/extendStorages)
+[Storages](Extend-Storages)
 
 ***
