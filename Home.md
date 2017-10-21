@@ -24,11 +24,11 @@ For Tutorials you can visit
 
 And if you want to know How To Extend Iguana for your needs, the following things are extandable natively:
 
-* [Tasks]()
+* [Tasks](Extend-Tasks)
 * [Data Generator]()
-* [Query Handler]()
-* [Metrics (KPIs)]()
-* [Storages]()
+* [Query Handler](Extend-QueryHandler)
+* [Metrics (KPIs)](Extend-Metrics)
+* [Storages](Extend-Storages)
 
 
 Have exciting Evaluations!
