@@ -14,11 +14,12 @@ Iguanas configuration can be a little mess, so we provide you with an easy wizar
 At first you have to add all your triple stores. E.g. A `virtuoso` instance on endpoint `http://localhost:8890/sparql`
 and a `blazegraph` instance on `http://localhost:9999/blazegraph/query'. 
 
-Further on you can add for each triple store the update endpoint. (currently passwords and user names are not supported, but will be within the next update)
+Further on you can add for each triple store the update endpoint. (currently passwords and user names are only on docker or the develop branch supported, and will be within the next update)
 
 [![Iguana_Web8.png](https://s1.postimg.org/95ysdezyan/Iguana_Web8.png)](https://postimg.org/image/2yned9476j/)
 
 If you finished adding all your triple stores you can proceed to the next view. 
+
 
 #### Datasets and Generation
 In this view you can add all your datasets. As currently no dataset generator is implemented (we will provide one soon) simply add your current dataset(s) and go ahead. 
@@ -35,7 +36,7 @@ The Stresstest will provide the following mask:
 
 A Button named No Of Query Mixes, which can be pressed to change it to Time Limt and its value in no of mixes or ms. 
 
-The Query Handler to use.
+The Query Handler to use and the arguments of it.
 
 The no of SPARQL and UPDATE Worker configurations. If you want to add 16 SPARQL workers you do not have to add 16 configurations as long as all SPARQL Workers should work the same. 
 
@@ -59,6 +60,15 @@ At last the warmup can be defined with sparql queries (as a file) and updates (a
 [![Iguana_Web11.png](https://s1.postimg.org/6epq5cewtr/Iguana_Web11.png)](https://postimg.org/image/5mcunlyb3f/)
 
 If you added all your Tasks go ahed. 
+
+#### Script Hooks
+You can add Script Hooks. These will be executed before (resp. after) every task. 
+No Parameters are allowed, but these will be provided
+1. Dataset ID (name)
+2. Connection ID (name)
+3. Task ID
+
+Add them if you want to and go on. 
 
 #### Confirmation
 You will see the whole configuration again. If it suites you go ahed and send it directly to the Core or download it and change it. (If you need a Pre and Post Script Hook, e.g. to start and stop the Server before every Task please add it to the downloaded config.)
