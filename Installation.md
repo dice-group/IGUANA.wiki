@@ -27,7 +27,7 @@ git clone https://github/AKSW/IGUANA
 
 ```bash
 docker pull iguana/webcontroller:latest
-docker run --net-host -e RABBIT_HOST=localhost iguana/webcontroller
+docker run --net=host -e RABBIT_HOST=localhost iguana/webcontroller
 ```
 
 ##### Using the start script 
@@ -54,14 +54,14 @@ mvn clean package wildfly:deploy
 
 ```bash
 docker pull iguana/resultprocessor:latest
-docker run --net-host -e RABBIT_HOST=localhost iguana/resultprocessor:latest
+docker run --net=host -e RABBIT_HOST=localhost iguana/resultprocessor:latest
 ```
 
 or if you want to use the live option
 
 ```bash
 docker pull iguana/resultprocessor:live
-docker run --net-host -e RABBIT_HOST=localhost iguana/resultprocessor:live
+docker run --net=host -e RABBIT_HOST=localhost iguana/resultprocessor:live
 ```
 
 
