@@ -18,7 +18,7 @@ Please install RabbitMQ and start a server. (This is not necessary if you start 
 You have to clone the repository at first.
 
 ```bash
-git clone https://github/AKSW/IGUANA
+git clone https://github.com/dice-group/IGUANA
 ```
 
 #### web
