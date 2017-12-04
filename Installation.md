@@ -123,3 +123,11 @@ or if you do not want to use docker
 ```bash
 ./script -c
 ```
+
+## Troubleshooting
+
+If you use the docker-compose without the script please keep in mind to create the iguana network first
+
+```
+docker network create iguana
+```
