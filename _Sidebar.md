@@ -36,4 +36,6 @@
 
 [Storages](Extend-Storages)
 
+[Obtain Statistics](Obtain-Statistics)
+
 ***
