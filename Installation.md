@@ -1,3 +1,16 @@
+DISCLAIMER:
+**Important**: Iguana consists of three modules! 
+1. Corecontroller: This will benchmark the systems 
+2. Resulprocessor: This will receive each query execution time and will process it according to its configuration
+3. WebController: Just a GUI to create a configuration (it is not the whole IGUANA!)
+
+1. and 2. have to be started both, 3. can be started optionally. 
+Start the Corecontroller and the Resultprocessor before starting the web controller. 
+
+Further on: An IGUANA config is **NOT** the configuration of the modules itself. 
+The IGUANA configuration represents the benchmark, whereas the configuration for the modules (what you start them with as an argument if doing manually) is just a configuration to tell the modules what to use (e.g. the RABBIT HOST NAME)
+
+
 To install Iguana you have the following options: 
 
 * Using Docker
@@ -67,11 +80,16 @@ docker run --net=host -e RABBIT_HOST=localhost iguana/resultprocessor:live
 
 ##### Using the start script 
 
+
 ```bash
 ./start.sh -D -rp localhost
 # or using the live option
 ./start.sh -D -rpl localhost
 ```
+
+
+Before starting the resultprocessor please change the module configuration at 'src/main/resources/iguana.properties'
+and change the storage according to what you want. Do not know what to put in? Read here: https://github.com/dice-group/IGUANA/tree/master/iguana.resultprocessor/README 
 
 * or if you do not want to use docker
 
@@ -85,6 +103,10 @@ docker run --net=host -e RABBIT_HOST=localhost iguana/resultprocessor:live
 
 
 ##### manually (you have to change the rabbitMQ host in the 'src/main/resources/iguana.properties')
+
+Before starting the resultprocessor please change the module configuration at 'src/main/resources/iguana.properties'
+and change the storage according to what you want. Do not know what to put in? Read here: https://github.com/dice-group/IGUANA/tree/master/iguana.resultprocessor/README 
+Also you have to change the rabbitMQ host name there!
 
 ```bash
 mvn clean package
@@ -123,6 +145,17 @@ or if you do not want to use docker
 ```bash
 ./script -c
 ```
+
+# How to execute an IGUANA config (a benchmark): 
+
+In the IGUANA rootfolder:
+
+```bash
+java -cp "iguana.corecontroller/target/lib/*" org.aksw.iguana.cc.config.ConfigSender RABBITMQ_HOST CONFIG-FILE-NAME
+```
+
+please exchange the RABBITMQ_HSOT to your host, and the config file name to the config file name
+
 
 ## Troubleshooting
 
