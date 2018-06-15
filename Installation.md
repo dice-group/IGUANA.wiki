@@ -1,10 +1,13 @@
 DISCLAIMER:
+
 **Important**: Iguana consists of three modules! 
+
 1. Corecontroller: This will benchmark the systems 
 2. Resulprocessor: This will receive each query execution time and will process it according to its configuration
 3. WebController: Just a GUI to create a configuration (it is not the whole IGUANA!)
 
-1. and 2. have to be started both, 3. can be started optionally. 
+
+(1.) and (2.) have to be started both, (3.) can be started optionally. 
 Start the Corecontroller and the Resultprocessor before starting the web controller. 
 
 Further on: An IGUANA config is **NOT** the configuration of the modules itself. 
