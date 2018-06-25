@@ -115,7 +115,7 @@ Save this file as iguana.config in the main IGUANA folder.
 
 The queries file has to contain a query per line. Each line represents the index in the final results file (e.g. the query in line 1 is query0 the query in lined 100 is query99) 
 
-**FOR MORE CONFIGURATION, E.G. HOW TO USE MORE THAN ONE TRIPLE STORE VISIT: https://github.com/dice-group/IGUANA/wiki/config#iguana-config **
+**FOR MORE CONFIGURATION, E.G. HOW TO USE MORE THAN ONE TRIPLE STORE VISIT:** https://github.com/dice-group/IGUANA/wiki/config#iguana-config 
 
 
 Now Download the DBPSB 2012 queries (or any other queries you want, only thing they have to be one query per line) into the IGUANA main folder and change the name to queries.txt
@@ -129,5 +129,6 @@ java -cp "iguana.corecontroller/target/lib/*" org.aksw.iguana.cc.config.ConfigSe
 Thats it!
 
 How to read the results? https://github.com/dice-group/IGUANA/wiki/Result-Processing 
+
 How to obtain statistics? https://github.com/dice-group/IGUANA/wiki/Obtaining-Statistics
 
