@@ -114,6 +114,8 @@ stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.InstanceBasedQueryHandl
 # stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternQueryHandler, http://dbpedia.org/sparql
 ```
 
+If you use query patterns visit: [Query Handling](Query-Handling)
+
 Save this file as iguana.config in the main IGUANA folder.
 
 The queries file has to contain a query per line. Each line represents the index in the final results file (e.g. the query in line 1 is query0 the query in lined 100 is query99) 
