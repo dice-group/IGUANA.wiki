@@ -109,6 +109,9 @@ sparqlConfig1=16, "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.SPARQLWo
 stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.InstanceBasedQueryHandler
 # or if your Query handler has Constructor Arguments
 # stresstestArg.queryHandler=org.example.com.MyQueryHandler, arg1, arg2,...
+
+#e.g. if you want to use query patterns using the dbpedia dataset as a background
+# stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternQueryHandler, http://dbpedia.org/sparql
 ```
 
 Save this file as iguana.config in the main IGUANA folder.
