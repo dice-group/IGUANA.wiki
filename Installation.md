@@ -113,7 +113,7 @@ Also you have to change the rabbitMQ host name there!
 
 ```bash
 mvn clean package
-java -cp "target/lib/*" org.aksw.iguana.rp.MainController
+java -cp "target/lib/*" org.aksw.iguana.rp.controller.MainController
 ```
 
 #### The core
@@ -130,7 +130,7 @@ To start the core please use one of the following options:
 
 ```bash
 mvn clean package
-java -cp "target/lib/*" org.aksw.iguana.cc.MainController
+java -cp "target/lib/*" org.aksw.iguana.cc.controller.MainController
 ```
 
 #### All Modules at once
