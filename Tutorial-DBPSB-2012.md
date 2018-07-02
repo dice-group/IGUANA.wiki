@@ -1,6 +1,17 @@
 At first you need to download IGUANA. 
 
-A simple way is by using the docker container, but we will use the github clone method instead. 
+A simple way is by using the docker container, the recommend way is to download the shaded jar files, but we will use the github clone method instead as it provides the ability to change the code if you want to.
+Please keep in mind, that the modules should be run as daemons and thus will be started in the background. 
+The diffrence between the shaded jar and the github is simply that instead of the classpath option you directly use the jar.
+f.e.:
+```bash
+java -cp "target/lib/*" ...
+``` 
+will be
+```bash
+java -jar MODULE.jar ... 
+```
+
 
 Clone the repository and go into the git directory by using the following commands in your terminal
 
