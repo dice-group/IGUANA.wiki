@@ -18,6 +18,7 @@ To install Iguana you have the following options:
 
 * Using Docker
 * Using git and maven
+* Download shaded jars (recommend!)
 
 > Warning! we assume your are running your rabbitmq server on localhost, but its straight forward to change it as you will see.
 
@@ -31,13 +32,19 @@ No matter what you want to do, you still need a rabbitmq server running.
 Please install RabbitMQ and start a server. (This is not necessary if you start all modules at once using docker, see below)
 
 
-You have to clone the repository at first.
+If you want to install Iguana using git and maven you have to clone the repository at first.
 
 ```bash
 git clone https://github.com/dice-group/IGUANA
 ```
 
 #### web
+
+##### Using download
+
+Download the following war: [Web Controller](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.webcontroller.war)
+
+Use it inside a JBOSS Wildfly or Tomcat server. (dont know how to? please visit the wildfly (resp. Tomcat) tutorials of your choice)
 
 ##### Using docker
 
@@ -65,6 +72,23 @@ mvn clean package wildfly:deploy
 ```
 
 #### Result Processor
+
+
+##### Using download
+
+Download the following jar: [Result Processor](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.resultprocessor-2.0.0.jar)
+
+execute with 
+
+```bash
+java -jar iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController 
+```
+
+you can also configure the module by adding a different configuration file (please visit configuration for more details)
+
+```bash
+java -jar iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController module.config
+```
 
 ##### Using docker
 
@@ -119,6 +143,23 @@ java -cp "target/lib/*" org.aksw.iguana.rp.controller.MainController
 #### The core
 
 To start the core please use one of the following options:
+
+##### Using download
+
+Download the following jar: [Result Processor](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.corecontroller-2.0.0.jar)
+
+execute with 
+
+```bash
+java -jar iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController 
+```
+
+you can also configure the module by adding a different configuration file (please visit configuration for more details)
+
+```bash
+java -jar iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController module.config
+```
+
 
 ##### Script
 
