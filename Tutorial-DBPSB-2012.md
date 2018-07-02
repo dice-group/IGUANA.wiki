@@ -11,7 +11,9 @@ will be
 ```bash
 java -jar MODULE.jar ... 
 ```
+but for now...
 
+#### Lets start
 
 Clone the repository and go into the git directory by using the following commands in your terminal
 
