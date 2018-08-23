@@ -81,7 +81,7 @@ Download the following jar: [Result Processor](https://github.com/dice-group/IGU
 execute with 
 
 ```bash
-java -jar iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController 
+java -cp iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController 
 ```
 
 you can also configure the module by adding a different configuration file (please visit configuration for more details)
@@ -151,13 +151,13 @@ Download the following jar: [Result Processor](https://github.com/dice-group/IGU
 execute with 
 
 ```bash
-java -jar iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController 
+java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController 
 ```
 
 you can also configure the module by adding a different configuration file (please visit configuration for more details)
 
 ```bash
-java -jar iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController module.config
+java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController module.config
 ```
 
 
@@ -195,7 +195,7 @@ or if you do not want to use docker
 In the IGUANA rootfolder:
 
 ```bash
-java -jar iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.config.ConfigSender RABBITMQ_HOST CONFIG-FILE-NAME
+java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.config.ConfigSender RABBITMQ_HOST CONFIG-FILE-NAME
 ```
 
 please exchange the RABBITMQ_HSOT to your host, and the config file name to the config file name
