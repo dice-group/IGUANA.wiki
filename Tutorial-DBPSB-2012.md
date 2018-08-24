@@ -125,6 +125,8 @@ stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.InstanceBasedQueryHandl
 
 #e.g. if you want to use query patterns using the dbpedia dataset as a background
 # stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternQueryHandler, http://dbpedia.org/sparql
+
+iguana.cc.tasks = stresstest
 ```
 
 If you use query patterns visit: [Query Handling](Query-Handling)
