@@ -143,8 +143,9 @@ Now Download the DBPSB 2012 queries (or any other queries you want, only thing t
 Finally execute the benchmark using the following command: 
 
 ```bash
-java -cp "iguana.corecontroller/target/lib/*" org.aksw.iguana.cc.config.ConfigSender iguana.config
+java -cp "iguana.corecontroller/target/lib/*" org.aksw.iguana.cc.config.ConfigSender localhost iguana.config
 ```
+whereas localhost may the IP of the rabbitmq server
 
 Thats it!
 
