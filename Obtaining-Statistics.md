@@ -34,6 +34,22 @@ Be aware of the `SUM DISTINCT` this is really important for two reasins.
 1. Without the sum the SPARQL endpoint cannot use totaltime and success as an `xsd:integer` but without the DISTINCT it may calculate more than the average if a result may was saved twice.
 2. If several User were simulated the sum represents the actual average in total
 
+```
+SELECT distinct ?queryID (SUM(?queriesPerSecond) as ?qps)
+WHERE {
+SELECT   distinct ?query  ?queryID ?queriesPerSecond
+{
+ <http://iguana-benchmark.eu/recource/137/1/2> ?p ?uuid . 
+ ?uuid <http://iguana-benchmark.eu/properties/qps#query> ?query . 
+ ?query <http://iguana-benchmark.eu/properties/queryID> ?queryID . 
+ ?query <http://iguana-benchmark.eu/properties/queriesPerSecond> ?queriesPerSecond .
+}
+}
+GROUP BY ?queryID
+ORDER BY ?queryID
+```
+
+
 ## 2. Query the results
 the results will then be spit out to your screen as a table.
 
