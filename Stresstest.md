@@ -104,6 +104,31 @@ The latency will be calculated as follows: 1000ms + Random.gaussian(500)
 
 Further on no Timer Strategy and no UPDATE Strategy will be used 
 
+##### CLIWorker Configuration
+
+The CLIWorker is similar to the SPARQLWorker except that the connections has to be a script like the following:
+
+```
+connection0.name = TripleStore-Name
+connection0.service = /path/to/triplestore/query-script.sh -q "$QUERY$" -u $USER$ -p $PASSWORD$
+connection0.update.service = %CURRENTLY NOT SUPPORTED
+connection0.user = dba
+connection0.password = dba
+iguana.cc.connections = connection0
+
+```
+
+$USER$ and $PASSWORD$ can be used, they will be exchanged if provided. $QUERY$ will be exchanged using the actual query.
+
+The constructions are likewise the SPARQLWorker except the class
+
+1. No Of Workers
+2. "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.CLIWorker"
+3. time out in ms
+4. the file name containing queries
+5. Fixed Simulated Latency: Will simulate a fixed network latency before each query
+6. Gaussian Simulated latency: Will simulate a network latency before each query
+
 #### Example 
 ```properties
 stresstest.constructorArgs=stresstestArg.timeLimit,stresstestArg.warmupTime,stresstestArg.warmupQueries,stresstestArg.warmupUpdates,stresstestArg.workers,stresstestArg.queryHandler
