@@ -118,7 +118,7 @@ iguana.cc.connections = connection0
 
 ```
 
-$USER$ and $PASSWORD$ can be used, they will be exchanged if provided. $QUERY$ will be exchanged using the actual query.
+$USER$ and $PASSWORD$ can be used, they will be exchanged if provided. $QUERY$ will be exchanged using the actual plain query. Alternatively $ENCODEDQUERY$ can be used to use an URL valid encoded Query. 
 
 The constructions are likewise the SPARQLWorker except the class
 
