@@ -129,6 +129,45 @@ The constructions are likewise the SPARQLWorker except the class
 5. Fixed Simulated Latency: Will simulate a fixed network latency before each query
 6. Gaussian Simulated latency: Will simulate a network latency before each query
 
+
+##### CLIInputWorker Configuration
+
+The CLIInputWorker is similar to the CLIWorker except instead of using an expect an exit cmd script it will be started once and then will be queried using the command line input. 
+
+```
+connection0.name = TripleStore-Name
+connection0.service = /path/to/triplestore/store-script.sh -dataset dataset.nt $
+connection0.update.service = %CURRENTLY NOT SUPPORTED
+connection0.user = dba
+connection0.password = dba
+iguana.cc.connections = connection0
+
+```
+
+It expects next to the CLIWorker constructors two more arguments. 
+First the initialLoadFinished which is a String that indicates the store is ready to be queried. 
+F.e. if a store has to be loaded using the cli as soon as the store outputs a message like "345 triples were loaded."
+the initial load finished string can be "triples were loaded". Iguana will check if the cli output will contain the line. It does not need to match completely. 
+The second argument is a String that indicates the query execution print all results. 
+f.e. 
+
+"?s, ?p"
+
+"1, 2"
+
+query finished in 0.12 seconds
+
+A CSV or TSV is expected using a header.
+
+1. No Of Workers
+2. "org.aksw.iguana.tp.tasks.impl.stresstest.worker.impl.CLIWorker"
+3. time out in ms
+4. the file name containing queries
+5. Fixed Simulated Latency: Will simulate a fixed network latency before each query
+6. Gaussian Simulated latency: Will simulate a network latency before each query
+7. initial load finished: String that indicates the store is ready to be queried
+8. query execution finished: String that indicates the query is finished
+
 #### Example 
 ```properties
 stresstest.constructorArgs=stresstestArg.timeLimit,stresstestArg.warmupTime,stresstestArg.warmupQueries,stresstestArg.warmupUpdates,stresstestArg.workers,stresstestArg.queryHandler
