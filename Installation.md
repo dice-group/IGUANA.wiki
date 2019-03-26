@@ -16,7 +16,7 @@ The IGUANA configuration represents the benchmark, whereas the configuration for
 
 To install Iguana you have the following options: 
 
-* Using Docker
+* Using Docker (not updated, please do not use currently)
 * Using git and maven
 * Download shaded jars (recommend!)
 
@@ -46,7 +46,7 @@ Download the following war: [Web Controller](https://github.com/dice-group/IGUAN
 
 Use it inside a JBOSS Wildfly or Tomcat server. (dont know how to? please visit the wildfly (resp. Tomcat) tutorials of your choice)
 
-##### Using docker
+##### Using docker  (not updated, please do not use currently)
 
 ```bash
 docker pull iguana/webcontroller:latest
@@ -74,7 +74,7 @@ mvn clean package wildfly:deploy
 #### Result Processor
 
 
-##### Using download
+##### Using download 
 
 Download the following jar: [Result Processor](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.resultprocessor-2.0.0.jar)
 
@@ -90,7 +90,7 @@ you can also configure the module by adding a different configuration file (plea
 java -jar iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController module.config
 ```
 
-##### Using docker
+##### Using docker  (not updated, please do not use currently)
 
 ```bash
 docker pull iguana/resultprocessor:latest
@@ -161,7 +161,7 @@ java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainContr
 ```
 
 
-##### Script
+##### Script  (not updated, please do not use currently)
 
 ```bash
 ./start.sh -cc localhost
