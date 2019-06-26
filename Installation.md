@@ -9,7 +9,7 @@ Further on you need to install and start [RabbitMQ](https://www.rabbitmq.com/)
 
 ## CoreController
 
-The Core controller will benchmark your system it should be started on the same machine your Triple Store is started
+The Core controller will benchmark your system. It should be started on the same machine your Triple Store is started
 It will be started as a daemon process in the background and you can send a benchmark configuration to this module (see below)
 It will start the benchmark according to the benchmark configuration and will send each query execution, if it succeded, failed, the time the query took and the query ID, to the Result Processor
 
