@@ -3,7 +3,7 @@
 Iguana consists of two modules! 
 
 1. Corecontroller: This will benchmark the systems 
-2. Resultprocessor: This will receive each query execution time and will process it according to its configuration
+2. Resultprocessor: This will calculate the Metrics and save the raw benchmark results 
 
 Further on you need to install and start [RabbitMQ](https://www.rabbitmq.com/)
 
