@@ -10,13 +10,14 @@ Further on you need to install and start [RabbitMQ](https://www.rabbitmq.com/)
 ## CoreController
 
 The Core controller will benchmark your system. It should be started on the same machine your Triple Store is started
-It will be started as a daemon process in the background and you can send a benchmark configuration to this module (see below)
+It will be started as a daemon process in the background and you can send a benchmark configuration to this module (see below).
+
 It will start the benchmark according to the benchmark configuration and will send each query execution, if it succeded, failed, the time the query took and the query ID, to the Result Processor
 
 ## Result Processor
 
 The result processor will be started as a daemon too. 
-It has several configuration, mainly on how to store the results (as NTriple File or directly in a Triple Store) and the metrics, Query Mixes Per Hour (QMPH), Number of Queries Per Hour (NoQPH), Queries Per Second (QPS) which will also save the no of times the query were successfully (resp failed) executed, as well as the time (summed up) of the query executions and if possible the result size,  and Each Query Execution (EQE).
+It has several configurations, mainly on how to store the results (as NTriple File or directly in a Triple Store) and the metrics, Query Mixes Per Hour (QMPH), Number of Queries Per Hour (NoQPH), Queries Per Second (QPS) which will also save the no of times the query were successfully (resp failed) executed, as well as the time (summed up) of the query executions and if possible the result size,  and Each Query Execution (EQE).
 
 You can change these in the resultprocessor configuration file.
 
