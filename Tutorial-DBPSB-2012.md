@@ -81,7 +81,8 @@ java -Xmx2G -cp "target/lib/*" org.aksw.iguana.rp.controller.MainController &
 cd ..
 ```
 
-We will now create an Iguana Config. This is the the configration of the actual benchmark! 
+## Create the configuration
+We will now create a benchmark Config. This is the the configration of the actual benchmark! 
 We will create a single task, which will be a stresstest using 16 simualted SPARQL users with no warmup and it will be executed for 1 hour, the timeout for a query is 3 minutes (180s), no simulated network latency and the queries in the queries file `queries.txt` will be used.
 
 ```Properties
