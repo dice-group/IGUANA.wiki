@@ -1,210 +1,61 @@
-DISCLAIMER:
+# Iguana Modules
 
-**Important**: Iguana consists of three modules! 
+Iguana consists of two modules! 
 
 1. Corecontroller: This will benchmark the systems 
-2. Resulprocessor: This will receive each query execution time and will process it according to its configuration
-3. WebController: Just a GUI to create a configuration (it is not the whole IGUANA!)
+2. Resultprocessor: This will receive each query execution time and will process it according to its configuration
+
+Further on you need to install and start [RabbitMQ](https://www.rabbitmq.com/)
+
+## CoreController
+
+The Core controller will benchmark your system it should be started on the same machine your Triple Store is started
+It will be started as a daemon process in the background and you can send a benchmark configuration to this module (see below)
+It will start the benchmark according to the benchmark configuration and will send each query execution, if it succeded, failed, the time the query took and the query ID, to the Result Processor
+
+## Result Processor
+
+The result processor will be started as a daemon too. 
+It has several configuration, mainly on how to store the results (as NTriple File or directly in a Triple Store) and the metrics, Query Mixes Per Hour (QMPH), Number of Queries Per Hour (NoQPH), Queries Per Second (QPS) which will also save the no of times the query were successfully (resp failed) executed, as well as the time (summed up) of the query executions and if possible the result size,  and Each Query Execution (EQE).
+
+You can change these in the resultprocessor configuration file.
+
+If you use the default configuration available by download, it will save QMPH, NoQPH and QPS to a file called results_{{DATE_RP_STARTED}}.nt
 
 
-(1.) and (2.) have to be started both, (3.) can be started optionally. 
-Start the Corecontroller and the Resultprocessor before starting the web controller. 
+# Start Iguana
 
-Further on: An IGUANA config is **NOT** the configuration of the modules itself. 
-The IGUANA configuration represents the benchmark, whereas the configuration for the modules (what you start them with as an argument if doing manually) is just a configuration to tell the modules what to use (e.g. the RABBIT HOST NAME)
+## Download
+Please download the following files from the release available [here](https://github.com/dice-group/IGUANA/releases).
 
+* iguana.corecontroller-X.Y.Z.jar
+* iguana.resultprocessor-X.Y.Z.jar
+* core.properties
+* rp.properties
+* start-iguana.sh
+* send-config.sh
 
-To install Iguana you have the following options: 
+## Start
 
-* Using Docker (not updated, please do not use currently)
-* Using git and maven
-* Download shaded jars (recommend!)
-
-> Warning! we assume your are running your rabbitmq server on localhost, but its straight forward to change it as you will see.
-
-#### Prerequisites
-
-If you want to use docker, pleas install Docker and Docker Compose. 
-
-Otherwise you need maven and Java 1.8.
-
-No matter what you want to do, you still need a rabbitmq server running. 
-Please install RabbitMQ and start a server. (This is not necessary if you start all modules at once using docker, see below)
-
-
-If you want to install Iguana using git and maven you have to clone the repository at first.
-
-```bash
-git clone https://github.com/dice-group/IGUANA
+Use the start script 
 ```
-
-#### web
-
-##### Using download
-
-Download the following war: [Web Controller](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.webcontroller.war)
-
-Use it inside a JBOSS Wildfly or Tomcat server. (dont know how to? please visit the wildfly (resp. Tomcat) tutorials of your choice)
-
-##### Using docker  (not updated, please do not use currently)
-
-```bash
-docker pull iguana/webcontroller:latest
-docker run --net=host -e RABBIT_HOST=localhost iguana/webcontroller
+./start-iguana.sh
 ```
+Now the iguana processes are running in the background.
 
-##### Using the start script 
+# Create your benchmark configuration
 
-```bash
-./start.sh -D -web localhost
-```
-
-or if you do not want to use docker
-
-```bash
-./start.sh -web localhost
-```
-
-##### manually, be aware that you need a JBoss Wildfly AS on port 9990 started
-
-```bash
-mvn clean package wildfly:deploy
-```
-
-#### Result Processor
+You can use the [basic configuration](https://github.com/dice-group/IGUANA/blob/master/iguana_basic.config) we provide and modify it to your needs.
+For further information please visit our wiki at [Configuration](https://github.com/dice-group/IGUANA/wiki/config) and [Stresstest](https://github.com/dice-group/IGUANA/wiki/stresstest) also please visit our tutorial [here](https://github.com/dice-group/IGUANA/wiki/Tutorial-DBPSB-2012#create-the-configuration) 
 
 
-##### Using download 
 
-Download the following jar: [Result Processor](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.resultprocessor-2.0.0.jar)
+# How to execute a benchmark using IGUANA: 
 
-execute with 
-
-```bash
-java -cp iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController 
-```
-
-you can also configure the module by adding a different configuration file (please visit configuration for more details)
-
-```bash
-java -jar iguana.resultprocessor-2.0.0.jar org.aksw.iguana.rp.controller.MainController module.config
-```
-
-##### Using docker  (not updated, please do not use currently)
-
-```bash
-docker pull iguana/resultprocessor:latest
-docker run --net=host -e RABBIT_HOST=localhost iguana/resultprocessor:latest
-```
-
-or if you want to use the live option
-
-```bash
-docker pull iguana/resultprocessor:live
-docker run --net=host -e RABBIT_HOST=localhost iguana/resultprocessor:live
-```
-
-
-##### Using the start script 
-
-
-```bash
-./start.sh -D -rp localhost
-# or using the live option
-./start.sh -D -rpl localhost
-```
-
-
-Before starting the resultprocessor please change the module configuration at 'src/main/resources/iguana.properties'
-and change the storage according to what you want. Do not know what to put in? Read here: https://github.com/dice-group/IGUANA/tree/master/iguana.resultprocessor/README 
-
-* or if you do not want to use docker
-
-```bash
-./start.sh -rp localhost
-```
-
-```bash
-./start.sh -rpl localhost
-```
-
-
-##### manually (you have to change the rabbitMQ host in the 'src/main/resources/iguana.properties')
-
-Before starting the resultprocessor please change the module configuration at 'src/main/resources/iguana.properties'
-and change the storage according to what you want. Do not know what to put in? Read here: https://github.com/dice-group/IGUANA/tree/master/iguana.resultprocessor/README 
-Also you have to change the rabbitMQ host name there!
-
-```bash
-mvn clean package
-java -cp "target/lib/*" org.aksw.iguana.rp.controller.MainController
-```
-
-#### The core
-
-To start the core please use one of the following options:
-
-##### Using download
-
-Download the following jar: [Result Processor](https://github.com/dice-group/IGUANA/releases/download/2.0.0/iguana.corecontroller-2.0.0.jar)
-
-execute with 
-
-```bash
-java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController 
-```
-
-you can also configure the module by adding a different configuration file (please visit configuration for more details)
-
-```bash
-java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.controller.MainController module.config
-```
-
-
-##### Script  (not updated, please do not use currently)
-
-```bash
-./start.sh -cc localhost
-```
-
-##### manually (you have to change the rabbitMQ host in the 'src/main/resources/iguana.properties')
-
-```bash
-mvn clean package
-java -cp "target/lib/*" org.aksw.iguana.cc.controller.MainController
-```
-
-#### All Modules at once
-
-use the script as follows:
-
-Using the Web and Resultprocessor with Docker (the rabbitmq host will then be called rabbit, you have to change this in the core: 'iguana.corecontroller/src/main/resources/iguana.properties')
-
-```bash
-./script -D -c
-```
-
-or if you do not want to use docker
-
-```bash
-./script -c
-```
-
-# How to execute an IGUANA config (a benchmark): 
-
-In the IGUANA rootfolder:
-
-```bash
-java -cp iguana.corecontroller-2.0.0.jar org.aksw.iguana.cc.config.ConfigSender RABBITMQ_HOST CONFIG-FILE-NAME
-```
-
-please exchange the RABBITMQ_HSOT to your host, and the config file name to the config file name
-
-
-## Troubleshooting
-
-If you use the docker-compose without the script please keep in mind to create the iguana network first
+If you started Iguana, created your benchmark configuration and started your triple store as you want to test it (e.g. loaded with a dataset etc.) and all your files mentioned in the configuration are created:
 
 ```
-docker network create iguana
+./send-config.sh benchmark.config
 ```
+
+assuming your benchmark configuration is called benchmark.config
