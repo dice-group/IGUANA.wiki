@@ -1,7 +1,7 @@
 #### Version 2
 **Getting Started**
 
-[Installation](installation)
+[Install-and-Start-Iguana](Install-and-Start-Iguana)
 
 ***
 **Documentation**
