@@ -1,3 +1,15 @@
+# Prerequisites 
+
+You need to install Java 8 or greater and RabbitMQ Version 4.x.z or greater.
+In Ubuntu you can install these using the following commands
+
+```
+sudo apt-get install java
+sudo apt-get install rabbitmq
+```
+
+RabbitMQ will be automatically started after you installed it. 
+
 # Iguana Modules
 
 Iguana consists of two modules! 
