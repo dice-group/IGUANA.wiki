@@ -10,7 +10,7 @@ Further on you need to install and start the message brocker [RabbitMQ](https://
 ## **corecontroller**
 
 The **corecontroller** will benchmark your system. It should be started on the same machine your Triple Store is started.
-It will be started as a daemon process in the background and you can send a benchmark configuration to this module (see [below](#how-to-execute-a-benchmark-using-iguana)).
+It will be started as a daemon process in the background and you can send a benchmark configuration to this module (see [below](#run-your-benchmarks)).
 
 It will start the benchmark according to the benchmark configuration and will send data about each executed query to the **resultprocessor**. The data includes sent for each query includes:
 * the ID of the query
