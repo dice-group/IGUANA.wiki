@@ -42,13 +42,13 @@ Per run metrics:
 
 Per query metrics:
 * Queries Per Second (QPS)
-** Number of successful and failed queries
-** result size
-** queries per second
-** sum of execution times
+    * Number of successful and failed queries
+    * result size
+    * queries per second
+    * sum of execution times
 * Each Query Execution (EQE)
-** time the query execution took
-** if it was succesfull or not
+    * time the query execution took
+    * if it was succesfull or not
 You can change these in the **resultprocessor** configuration file.
 
 If you use the [basic configuration](https://github.com/dice-group/IGUANA/blob/master/iguana_basic.config), it will save QMPH, NoQPH and QPS to a file called `results_{{DATE_RP_STARTED}}.nt`
