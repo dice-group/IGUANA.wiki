@@ -1,6 +1,6 @@
 ### Welcome to the Iguana wiki!
 
-* If you want to know how to install and start Iguana please have a look at [Installation](Installation)
+* If you want to know how to install and start Iguana please have a look at [Install-and-Start-Iguana](Install-and-Start-Iguana)
 * Check into the [Architecture](architecture) to get a better understanding on how Iguana works
 * [Configuration](config) will tell you the different conifguration options
 * [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html) will send you directly to the JavaDoc
