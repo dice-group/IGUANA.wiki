@@ -57,8 +57,6 @@ If you use the [basic configuration](https://github.com/dice-group/IGUANA/blob/m
 # Setup Iguana
 
 ## Download
-Please download the 
-
 Please download the release zip **Iguana_Release.zip** from the newest release available [here](https://github.com/dice-group/IGUANA/releases):
 
 ```
