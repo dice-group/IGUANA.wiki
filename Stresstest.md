@@ -172,6 +172,8 @@ A CSV or TSV is expected using a header.
 ```properties
 stresstest.constructorArgs=stresstestArg.timeLimit,stresstestArg.warmupTime,stresstestArg.warmupQueries,stresstestArg.warmupUpdates,stresstestArg.workers,stresstestArg.queryHandler
 
+stresstest.class=org.aksw.iguana.tp.tasks.impl.stresstest.Stresstest
+
 #end restricition
 stresstestArg.timeLimit=360000
 #stresstestArg.noOfQueryMixes=1000
