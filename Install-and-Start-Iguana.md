@@ -8,7 +8,7 @@ sudo apt-get install java
 sudo apt-get install rabbitmq
 ```
 
-RabbitMQ will be automatically started after you installed it. 
+RabbitMQ will be automatically started after you have installed it. 
 
 # Iguana Modules
 
