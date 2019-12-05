@@ -30,17 +30,19 @@ The following arguments can be added
 | warmupTime | `stresstestArg.warmupTime=60000` | Long | The warmup time before the task will be executed in ms | - |
 | warmupQueries | `stresstestArg.warmupQueries=warmupQueries.txt` | filename | The queries for the warmup (one query per line) | - |
 | warmupUpdates | `stresstestArg.warmupUpdates=warmupUpdates.txt` | file/pathname | The updates for the warmup (either a path with updates/file or updates/line as file | - |
-| queryHandler | `stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.PatternBasedQueryHandler` | String Array | see QueryHandler | - |
+| queryHandler | `stresstestArg.queryHandler=org.aksw.iguana.tp.query.impl.InstancesQueryHandler` | String Array | see QueryHandler | - |
 | workers | `stresstestArg.workers=workerConfig1, workerConfig2` | String Array of Worker Configuratios to use (one string is a variable to another String array) | The Worker Configuratiosn which should be used (see SPARQLWorker and UPDATEWorker Configuration) | - |
 
 ##### QueryHandler
 The QueryHandler will be a String Array where the first parameter is the class name of the queryHandler and the second to last are the constructor arguments.
 
 There are two implemented Query Handlers at the moment
-* InstanceBasedQueryHandler: org.aksw.iguana.tp.query.impl.InstanceBasedQueryHandler
-* PatternBasedQueryHandler: org.aksw.iguana.tp.query.impl.PatternBasedQueryHandler
+* InstancesQueryHandler: org.aksw.iguana.tp.query.impl.InstancesQueryHandler
+* PatternQueryHandler: org.aksw.iguana.tp.query.impl.PatternQueryHandler
 
-both do not have any constructor arguments
+the PatternQueryHandler needs one argument: the reference endpoint where the handler can exchange the %%v%% v ariables
+with real uris -> no queries with results>0 
+
 
 ##### SPARQLWorker Configuration
 
