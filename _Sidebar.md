@@ -21,7 +21,7 @@
 
 [Architecture]()
 
-Extend Iguana - What and how to extend.
+**Extend Iguana**
 
 * [Metrics]()
 * [QueryHandler]()
