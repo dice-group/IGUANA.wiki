@@ -21,7 +21,7 @@
 
 [Architecture]()
 
-**Extend Iguana**
+Extend Iguana
 
 * [Metrics]()
 * [QueryHandler]()
