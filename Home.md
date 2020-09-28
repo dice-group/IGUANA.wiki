@@ -1,32 +1,39 @@
-### Welcome to the Iguana wiki!
+## Welcome to the Iguana wiki!
 
 **This wiki is currently under construction to adjust the needs of version 3.0.0 **
 During this phase pages will be removed and changed so they won't work with any version prior 3.x 
 However the wiki is archived for version 2 at [Wiki 2.x archive](http://iguana-benchmark.eu/iguana-wiki-2.x.zip)
 
+This wiki will help you benchmark your HTTP endpoints (such as your Triple store) using Iguana and help you extend Iguana to your needs.
+It is split into two main points
 
-* If you want to know how to install and start Iguana please have a look at [Install-and-Start-Iguana](Install-and-Start-Iguana)
-* Check into the [Architecture](architecture) to get a better understanding on how Iguana works
-* [Configuration](config) will tell you the different conifguration options
-* [JavaDoc](http://iguana-benchmark.eu/javadoc/index.html) will send you directly to the JavaDoc
+* Usage
+* Development
 
-For the modules
-* [Core](core) will show you how the core works
-* [Result Processor](Result-Processor) will show you how the result processing works
-* [Web Frontend](Web) will show you how to use the webfrontend.
+In ** Usage ** you will find everything on how to execute a benchmark with Iguana and how to configure the benchmark to your needs. 
+It further provides details on what tests Iguana is capable of.
+A Tutorial will finally guide you through all steps broadly which you can use as a quick start. 
 
-For Tutorials you can visit
+In ** Development ** you will find everything you need to know in case that Iguana isn't sufficient for your needs. It shows how to extend Iguana to use your metrics or your specific benchmark test
 
-* [Execute DBPSB 2012](Tutorial-DBPSB-2012)
-* [Execute FEASIBLE](Tutorial-FEASIBLE-2017)
+### Usage
 
-And if you want to know How To Extend Iguana for your needs, the following things are extandable natively:
+* [Getting Started]() - What is Iguana and How to download and execute a benchmark using it. 
+* [Architecture]() - Provides a basic understanding how Iguana is working.
+* [Configuration]() - How to configure Iguana.
+* [Implemented Tests]() - What test cases are implemented.
+* [Implemented Workers]() - What HTTP and CLI endpoints are testable. 
+* [Tutorial]() - A complete tutorial using triple stores.
+* [Result File]() - How to read the result file.
 
-* [Tasks](Extend-Tasks)
-* [Data Generator](Extend-DataGenerator)
-* [Query Handler](Extend-QueryHandler)
-* [Metrics (KPIs)](Extend-Metrics)
-* [Storages](Extend-Storages)
+### Development
 
+* [Architecture]() - What is the internal workflow of Iguana
+* Extend Iguana - What and how to extend.
+ > [Metrics]() - How to add your own result metric
+ > [QueryHandler]() - Does your queries need a certain instantiation?
+ > [LanguageProcessor]() - Tells Iguana how to read HTTP responses and analyze queries. 
+ > [Tasks]() - Add your own Benchmark test. If the stresstest isn't sufficient.
+ > [Worker]() - HTTP Get and Post won't work. Your CLI application does things differently? Add your own worker then.
 
 Have exciting Evaluations!
