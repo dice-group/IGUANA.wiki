@@ -122,6 +122,8 @@ Tells Iguana how to save your results. Currently Iguana supports two solutions
 * NTFileStorage - will save your results into one NTriple File.
 * TriplestoreStorage - Will upload the results into a specified Triplestore
 
+This is optional. The default storage is `NTFileStorage`.
+
 **NTFileStorage** can be setup by just stating to use it like 
 
 ```yaml
@@ -168,6 +170,8 @@ storages:
 ```
 
 ### Metrics
+
+TODO
 
 ### Task script hooks
 
