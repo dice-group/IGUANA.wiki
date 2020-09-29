@@ -1,8 +1,22 @@
 |Class Name | Shorthand|
 |----------|-------|
 | Stresstest | `org.aksw.iguana.cc.tasks.impl.Stresstest` |
+|----------|-------|
+| InstancesQueryHandler | `org.aksw.iguana.cc.query.impl.InstancesQueryHandler` | 
+| PatternQueryHandler | `org.aksw.iguana.cc.query.impl.PatternQueryHandler` | 
+|----------|-------|
 | SPARQLWorker | `org.aksw.iguana.cc.worker.impl.SPARQLWorker` |
 | UPDATEWorker | `org.aksw.iguana.cc.worker.impl.UPDATEWorker` |
-| HTTPPostWorker | `org.aksw.iguana.cc.worker.impl.HTTPPostWorker` |
-| HTTPGetWorker | `org.aksw.iguana.cc.worker.impl.HTTPGetWorker` |
-| HTTPPostWorker | `org.aksw.iguana.cc.worker.impl.HTTPPostWorker` |
+| HttpPostWorker | `org.aksw.iguana.cc.worker.impl.HttpPostWorker` |
+| HttpGetWorker | `org.aksw.iguana.cc.worker.impl.HttpGetWorker` |
+| CLIInputWorker | `org.aksw.iguana.cc.worker.impl.CLIInputWorker` |
+|----------|-------|
+| NTFileStorage | `org.aksw.iguana.rp.storages.impl.NTFileStorage` |
+| TriplestoreStorage | `org.aksw.iguana.rp.storages.impl.TriplestoreStorage` |
+|----------|-------|
+| QPS | `org.aksw.iguana.rp.metrics.impl.QPSMetric` |
+| AvgQPS | `org.aksw.iguana.rp.metrics.impl.AvgQPSMetric` |
+| NoQ | `org.aksw.iguana.rp.metrics.impl.NoQMetric` |
+| NoQPH | `org.aksw.iguana.rp.metrics.impl.NoQPHMetric` |
+| QMPH | `org.aksw.iguana.rp.metrics.impl.QMPHMetric` |
+| EachQuery | `org.aksw.iguana.rp.metrics.impl.EQEMetric` |
