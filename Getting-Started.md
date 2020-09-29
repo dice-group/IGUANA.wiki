@@ -7,7 +7,7 @@ Queries can be antyhing. SPARQL, SQL, Text and anything else you can fit in one 
 
 ## Download
 
-Please download the latest release at (https://github.com/dice-group/IGUANA/releases/tag/v3.0.0)[https://github.com/dice-group/IGUANA/releases/tag/v3.0.0]
+Please download the latest release at [https://github.com/dice-group/IGUANA/releases/tag/v3.0.0](https://github.com/dice-group/IGUANA/releases/tag/v3.0.0)
 
 The zip file contains three files. 
 
