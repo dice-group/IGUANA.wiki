@@ -9,7 +9,11 @@
 | UPDATEWorker | `org.aksw.iguana.cc.worker.impl.UPDATEWorker` |
 | HttpPostWorker | `org.aksw.iguana.cc.worker.impl.HttpPostWorker` |
 | HttpGetWorker | `org.aksw.iguana.cc.worker.impl.HttpGetWorker` |
+| CLIWorker | `org.aksw.iguana.cc.worker.impl.CLIWorker` |
 | CLIInputWorker | `org.aksw.iguana.cc.worker.impl.CLIInputWorker` |
+| CLIInputFileWorker | `org.aksw.iguana.cc.worker.impl.CLIInputFileWorker` |
+| CLIInputPrefixWorker | `org.aksw.iguana.cc.worker.impl.CLIInputPrefixWorker` |
+| MultipleCLIInputWorker | `org.aksw.iguana.cc.worker.impl.MultipleCLIInputWorker` |
 |----------|-------|
 | NTFileStorage | `org.aksw.iguana.rp.storages.impl.NTFileStorage` |
 | TriplestoreStorage | `org.aksw.iguana.rp.storages.impl.TriplestoreStorage` |
