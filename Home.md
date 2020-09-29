@@ -18,7 +18,7 @@ In **Development** you will find everything you need to know in case that Iguana
 
 ### Usage
 
-* [Getting Started]() - What is Iguana and How to download and execute a benchmark using it. 
+* [Getting Started](Getting-Started) - What is Iguana and How to download and execute a benchmark using it. 
 * [Architecture]() - Provides a basic understanding how Iguana is working.
 * [Configuration]() - How to configure Iguana.
 * [Implemented Tests]() - What test cases are implemented.
