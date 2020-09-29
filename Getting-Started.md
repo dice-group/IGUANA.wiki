@@ -38,7 +38,7 @@ The example-suite.yml is a valid benchmark configuration which you can adjust to
 Start Iguana with a benchmark suite (e.g the example-suite.yml) either using the start script
 
 ```bash
-./start.sh example-suite.yml
+./start-iguana.sh example-suite.yml
 ```
 
 or using java 11 if you want to give Iguana more RAM or in general set JVM options.
