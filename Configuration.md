@@ -67,7 +67,105 @@ datasets:
 
 ### Tasks
 
+A Task is one benchmark Task which will be executed against all connections for all datasets. 
+A Task might be a stresstest which we will be using in this example. Have a look at the full configuration of the [Stresstest](Stresstest#Configuration)
+
+The configuration of one Task consists of the following: 
+
+* className - The className or [Shorthand](#Shorthand)  
+* configuration - The parameters of the task
+
+```yaml
+tasks:
+  - className: YourTask
+    configuration: 
+      parameter1: value1
+      parameter2: value2
+```
+
+Let's look at an example: 
+
+```yaml
+tasks:
+  - className: "Stresstest"
+    configuration:
+      #timeLimit is in ms
+      timeLimit: 3600000
+      queryHandler:
+        className: "InstancesQueryHandler"
+      workers:
+        - threads: 2
+          className: "SPARQLWorker"
+          queriesFile: "queries.txt"
+          timeOut: 180000
+  - className: "Stresstest"
+    configuration:
+      noOfQueryMixes: 1
+      queryHandler:
+        className: "InstancesQueryHandler"
+      workers:
+        - threads: 2
+          className: "SPARQLWorker"
+          queriesFile: "queries.txt"
+          timeOut: 180000
+```
+
+We configured two Tasks, both Stresstests. The first one will be executed for one hour and uses simple text queries which can be executed right away.  
+Further on it uses 2 simulated SPARQLWorkers with the same configuration. 
+At this point it's recommend to check out the [Stresstest Configuration](Stresstest#Configuration) in detail for further configuration.
+
+
 ### Storages
+
+Tells Iguana how to save your results. Currently Iguana supports two solutions
+
+* NTFileStorage - will save your results into one NTriple File.
+* TriplestoreStorage - Will upload the results into a specified Triplestore
+
+**NTFileStorage** can be setup by just stating to use it like 
+
+```yaml
+storages:
+  - className: "NTFileStorage" 
+```
+However it can be configured to use a different result file name. The default is `results_{DD}-{MM}-{YYYY}_{HH}-{mm}.nt`.
+See example below. 
+
+The **TriplestoreStorage** can be configured as follows: 
+
+```yaml
+storages:
+  - className: TriplestoreStorage
+    configuration:
+       endpoint: "http://localhost:9999/sparql"
+       updateEndpoint: "http://localhost:9999/update"
+```
+
+if you triple store uses authentication you can set that up as follows: 
+
+```yaml
+storages:
+  - className: TriplestoreStorage
+    configuration:
+       endpoint: "http://localhost:9999/sparql"
+       updateEndpoint: "http://localhost:9999/update"
+       user: "UserName"
+       password: "secret"
+```
+
+
+For further detail on how to read the results have a look [here](Result-File)
+
+
+Let's look at an example: 
+
+```yaml
+storages:
+  - className: "NTFileStorage" 
+  #optional
+  - configuration:
+      fileName: "results-of-my-benchmark.nt"
+```
 
 ### Metrics
 
@@ -84,6 +182,8 @@ To make it easier, the script can get the following values
 
 You can set each one of them as an argument using brackets like `{{connection}}`. 
 Thus you can setup scripts which will start your system and load it with the correct dataset file beforehand and stop the system after every task. 
+
+However these script hooks are completely optional.
 
 Let's look at an example:
 
