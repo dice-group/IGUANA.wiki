@@ -162,8 +162,8 @@ Let's look at an example:
 ```yaml
 storages:
   - className: "NTFileStorage" 
-  #optional
-  - configuration:
+    #optional
+    configuration:
       fileName: "results-of-my-benchmark.nt"
 ```
 
