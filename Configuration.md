@@ -94,3 +94,59 @@ postScriptHook: "/full/path/{{connection}}/stop.sh"
 ```
 
 ### Full Example
+
+```yaml
+connections:
+  - name: "System1"
+    endpoint: "http://localhost:8800/query"
+  - name: "System2"
+    endpoint: "http://localhost:8802/query"
+    updateEndpoint: "http://localhost:8802/update"
+    user: "testuser"
+    password: "secret"
+
+datasets:
+  - name: "DatasetName"
+    file: "your-data-base.nt"
+  - name: "Dataset2"
+
+tasks:
+  - className: "Stresstest"
+    configuration:
+      #timeLimit is in ms
+      timeLimit: 3600000
+      queryHandler:
+        className: "InstancesQueryHandler"
+      workers:
+        - threads: 2
+          className: "SPARQLWorker"
+          queriesFile: "queries.txt"
+          timeOut: 180000
+  - className: "Stresstest"
+    configuration:
+      noOfQueryMixes: 1
+      queryHandler:
+        className: "InstancesQueryHandler"
+      workers:
+        - threads: 2
+          className: "SPARQLWorker"
+          queriesFile: "queries.txt"
+          timeOut: 180000
+
+preScriptHook: "/full/path/{{connection}}/load-and-start.sh {{dataset.file}}"
+postScriptHook: "/full/path/{{connection}}/stop.sh"
+
+
+metrics:
+  - className: "QMPH"
+  - className: "QPS"
+  - className: "NoQPH"
+  - className: "NoQ"
+  - className: "AvgQPS"
+
+storages:
+  - className: "NTFileStorage" 
+  #optional
+  - configuration:
+      fileName: "results-of-my-benchmark.nt"
+```
