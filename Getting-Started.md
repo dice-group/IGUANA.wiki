@@ -9,7 +9,7 @@ Queries can be antyhing. SPARQL, SQL, Text and anything else you can fit in one 
 
 Please download the latest release at [https://github.com/dice-group/IGUANA/releases/tag/v3.0.0](https://github.com/dice-group/IGUANA/releases/tag/v3.0.0)
 
-The zip file contains three files. 
+The zip file contains 3 files. 
 
 * iguana-corecontroller-x.y.z.jar
 * example-suite.yml
