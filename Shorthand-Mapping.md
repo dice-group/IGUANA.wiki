@@ -5,6 +5,9 @@
 | InstancesQueryHandler | `org.aksw.iguana.cc.query.impl.InstancesQueryHandler` | 
 | PatternQueryHandler | `org.aksw.iguana.cc.query.impl.PatternQueryHandler` | 
 |----------|-------|
+| lang.SPARQL | `org.aksw.iguana.cc.lang.impl.RDFLanguageProcessor` | 
+| lang.RDF | `org.aksw.iguana.cc.lang.impl.SPARQLLanguageProcessor` | 
+|----------|-------|
 | SPARQLWorker | `org.aksw.iguana.cc.worker.impl.SPARQLWorker` |
 | UPDATEWorker | `org.aksw.iguana.cc.worker.impl.UPDATEWorker` |
 | HttpPostWorker | `org.aksw.iguana.cc.worker.impl.HttpPostWorker` |
