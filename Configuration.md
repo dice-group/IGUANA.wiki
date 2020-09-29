@@ -250,3 +250,24 @@ storages:
   - configuration:
       fileName: "results-of-my-benchmark.nt"
 ```
+
+
+### Shorthand
+
+A shorthand is a short name for a class in Iguana which can be used in the configuration instead of the complete class name: 
+e.g. instead of 
+
+```yaml
+storages:
+   - className: "org.aksw.iguana.rp.storage.impl.NTFileStorage"
+```
+
+you can use the shortname NTFileStorage:
+
+```yaml
+storages:
+   - className: "NTFileStorage"
+```
+
+
+For a full map of the Shorthands have a look at [Shorthand-Mapping](Shorthand-Mapping)
