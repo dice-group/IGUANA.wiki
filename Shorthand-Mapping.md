@@ -1,4 +1,4 @@
-|Class Name | Shorthand|
+| Shorthand | Class Name  |
 |----------|-------|
 | Stresstest | `org.aksw.iguana.cc.tasks.impl.Stresstest` |
 |----------|-------|
