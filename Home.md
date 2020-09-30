@@ -4,6 +4,11 @@ This wiki is currently under construction to adjust the needs of version 3.0.0
 During this phase pages will be removed and changed so they won't work with any version prior 3.x 
 However the wiki is archived for version 2 at [Wiki 2.x archive](http://iguana-benchmark.eu/iguana-wiki-2.x.zip)
 
+
+> This Wiki will be abandoned and the documentation can be found at [http://iguana-benchmark.eu/docs/3.0.0](http://iguana-benchmark.eu/docs/3.0.0)
+
+
+
 This wiki will help you benchmark your HTTP endpoints (such as your Triple store) using Iguana and help you extend Iguana to your needs.
 It is split into two main points
 
