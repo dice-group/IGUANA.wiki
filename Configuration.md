@@ -2,7 +2,7 @@
 
 The Configuration explains Iguana how to execute your benchmark. It is divided into 5 categories
 
-* Conenctions
+* Connections
 * Datasets
 * Tasks
 * Storages
