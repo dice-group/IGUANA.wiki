@@ -5,7 +5,7 @@ During this phase pages will be removed and changed so they won't work with any 
 However the wiki is archived for version 2 at [Wiki 2.x archive](http://iguana-benchmark.eu/iguana-wiki-2.x.zip)
 
 
-> This Wiki will be abandoned and the documentation can be found at [http://iguana-benchmark.eu/docs/3.0](http://iguana-benchmark.eu/docs/3.0.0)
+> This Wiki will be abandoned and the documentation can be found at [http://iguana-benchmark.eu/docs/3.0](http://iguana-benchmark.eu/docs/3.0)
 
 
 
