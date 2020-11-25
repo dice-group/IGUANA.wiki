@@ -1,1 +1,1 @@
-Download Iguana at [https://github.com/dice-group/IGUANA/releases/tag/v3.0.0](https://github.com/dice-group/IGUANA/releases/tag/v3.0.0)
+Download Iguana at [https://github.com/dice-group/IGUANA/releases/latest](https://github.com/dice-group/IGUANA/releases/latest)
