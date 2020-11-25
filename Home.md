@@ -1,7 +1,7 @@
 ## Welcome to the Iguana wiki!
 
 
-This wiki moved to [http://iguana-benchmark.eu/docs/3.0/](http://iguana-benchmark.eu/docs/3.0/)
+This wiki moved to [http://iguana-benchmark.eu/docs/3.1/](http://iguana-benchmark.eu/docs/3.1/)
 
 
 
